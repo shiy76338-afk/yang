@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>测测你适合哪款手机</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --coral: #FF6B6B;
+    --coral-light: #FFE8E8;
+    --lavender: #A78BFA;
+    --lavender-light: #EDE9FE;
+    --mint: #34D399;
+    --mint-light: #D1FAE5;
+    --amber: #FBBF24;
+    --amber-light: #FEF3C7;
+    --cream: #FFFBF5;
+    --ink: #1A1A2E;
+    --ink-soft: #4A4A6A;
+    --ink-muted: #9090B0;
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+  }
+
+  /* ── App wrapper ── */
+  #app {
+    width: 100%;
+    max-width: 420px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── Decorative blobs ── */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 { width: 220px; height: 220px; background: #FFB3C1; opacity: .35; top: -60px; right: -60px; }
+  .blob-2 { width: 180px; height: 180px; background: #C4B5FD; opacity: .3; bottom: 100px; left: -40px; }
+  .blob-3 { width: 140px; height: 140px; background: #6EE7B7; opacity: .25; top: 40%; right: -30px; }
+
+  /* ── Header ── */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 20px 20px 0;
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .logo-dot {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--coral), var(--lavender));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .logo-text { font-size: 15px; font-weight: 700; color: var(--ink); }
+
+  /* ── Progress bar ── */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .progress-steps {
+    display: flex;
+    gap: 5px;
+    flex: 1;
+  }
+  .step-dot {
+    height: 6px;
+    border-radius: 3px;
+    flex: 1;
+    background: #E8E8F0;
+    transition: background .4s, transform .3s;
+  }
+  .step-dot.active { background: linear-gradient(90deg, var(--coral), var(--lavender)); transform: scaleY(1.3); }
+  .step-dot.done { background: var(--mint); }
+  .progress-label { font-size: 12px; color: var(--ink-muted); font-weight: 500; white-space: nowrap; }
+
+  /* ── Screen container ── */
+  #screens {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    padding: 16px 20px 24px;
+    overflow: hidden;
+  }
+
+  .screen {
+    display: none;
+    animation: slideIn .35s ease;
+  }
+  .screen.active { display: block; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .screen.back { animation: slideInLeft .35s ease; }
+
+  /* ── Question card ── */
+  .q-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--coral);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .q-title {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .q-sub {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  /* ── Options ── */
+  .options { display: flex; flex-direction: column; gap: 12px; }
+
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    border: 2px solid #EEE;
+    background: white;
+    cursor: pointer;
+    transition: all .2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .opt:active { transform: scale(.97); }
+  .opt.selected {
+    border-color: var(--coral);
+    background: var(--coral-light);
+  }
+  .opt.selected .opt-icon-wrap { background: var(--coral); }
+  .opt.selected .opt-icon { filter: brightness(10); }
+
+  .opt-icon-wrap {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: #F3F3FA;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background .2s;
+    font-size: 20px;
+  }
+  .opt-body { flex: 1; }
+  .opt-label { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+  .opt-desc  { font-size: 12px; color: var(--ink-muted); margin-top: 3px; }
+
+  .opt-check {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid #DDD;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all .2s;
+  }
+  .opt.selected .opt-check {
+    background: var(--coral);
+    border-color: var(--coral);
+  }
+  .opt-check svg { display: none; }
+  .opt.selected .opt-check svg { display: block; }
+
+  /* ── Budget slider screen ── */
+  .budget-display {
+    text-align: center;
+    padding: 28px 0 20px;
+  }
+  .budget-amount {
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .budget-unit { font-size: 20px; font-weight: 700; color: var(--coral); }
+  .budget-label { font-size: 13px; color: var(--ink-muted); margin-top: 6px; }
+
+  .slider-wrap { padding: 8px 0 32px; }
+  input[type=range] {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--coral) var(--pct, 0%), #E8E8F0 var(--pct, 0%));
+    outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid var(--coral);
+    box-shadow: 0 2px 8px rgba(255,107,107,.3);
+    cursor: pointer;
+  }
+  .budget-tags {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 10px;
+  }
+
+  /* ── Next button ── */
+  .btn-next {
+    width: 100%;
+    padding: 18px;
+    border-radius: var(--radius);
+    border: none;
+    background: linear-gradient(135deg, var(--coral) 0%, #FF8E53 100%);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 6px 20px rgba(255,107,107,.35);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-next:active { transform: scale(.97); box-shadow: 0 2px 8px rgba(255,107,107,.2); }
+  .btn-next:disabled { background: #DDD; box-shadow: none; color: #AAA; cursor: not-allowed; }
+
+  /* ── Loading screen ── */
+  #screen-loading {
+    display: none;
+    text-align: center;
+    padding-top: 40px;
+  }
+  #screen-loading.active { display: block; }
+
+  .loading-emoji {
+    font-size: 64px;
+    animation: bounce 1s ease-in-out infinite;
+    display: block;
+    margin-bottom: 16px;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+  }
+  .loading-title { font-size: 22px; font-weight: 900; color: var(--ink); margin-bottom: 8px; }
+  .loading-sub { font-size: 14px; color: var(--ink-muted); margin-bottom: 32px; }
+
+  .loading-steps { text-align: left; }
+  .load-step {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: white;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    transition: all .3s;
+  }
+  .load-step.done { background: var(--mint-light); color: var(--ink); }
+  .load-step.active { background: var(--lavender-light); }
+  .load-icon { font-size: 20px; width: 24px; text-align: center; }
+
+  /* ── Result screen ── */
+  #screen-result { display: none; }
+  #screen-result.active { display: block; }
+
+  .result-header {
+    text-align: center;
+    padding: 8px 0 20px;
+  }
+  .result-emoji { font-size: 48px; display: block; margin-bottom: 10px; }
+  .result-title { font-size: 22px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
+  .result-sub { font-size: 13px; color: var(--ink-muted); }
+
+  /* Result card */
+  .result-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .result-card.top-pick { border-color: var(--coral); }
+  .top-badge {
+    position: absolute;
+    top: 14px; right: -1px;
+    background: linear-gradient(135deg, var(--coral), #FF8E53);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px 4px 10px;
+    border-radius: 20px 0 0 20px;
+  }
+
+  .card-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+  .card-phone-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .card-name { font-size: 17px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
+  .card-price {
+    display: inline-block;
+    background: var(--amber-light);
+    color: #92400E;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .card-reason {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    background: #F9F9FF;
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 20px;
+  }
+  .tag-coral { background: var(--coral-light); color: #C0392B; }
+  .tag-lav   { background: var(--lavender-light); color: #5B21B6; }
+  .tag-mint  { background: var(--mint-light); color: #065F46; }
+  .tag-amber { background: var(--amber-light); color: #92400E; }
+
+  .btn-buy {
+    display: block;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--ink);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+  .btn-tb {
+    background: #FF6010;
+  }
+
+  .retry-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 14px;
+    border-radius: var(--radius);
+    border: 2px solid #EEE;
+    background: white;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    color: var(--ink-soft);
+    cursor: pointer;
+    margin-top: 4px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ── Error ── */
+  .error-box {
+    background: #FFF5F5;
+    border: 1px solid #FECACA;
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #B91C1C;
+    margin-top: 16px;
+    display: none;
+  }
+  .error-box.show { display: block; }
+</style>
+</head>
+<body>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<div id="app">
+  <header>
+    <div class="logo-row">
+      <div class="logo-dot">📱</div>
+      <span class="logo-text">选机测一测</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-steps" id="progress-steps"></div>
+      <span class="progress-label" id="progress-label">1 / 5</span>
+    </div>
+  </header>
+
+  <div id="screens">
+
+    <!-- Q1: 主要用途 -->
+    <div class="screen active" id="screen-0">
+      <p class="q-eyebrow">第 1 题</p>
+      <h1 class="q-title">你主要用手机<br>来做什么？</h1>
+      <p class="q-sub">选最符合你日常的那个 ✨</p>
+      <div class="options">
+        <div class="opt" data-q="0" data-v="拍照记录生活">
+          <div class="opt-icon-wrap"><span class="opt-icon">📸</span></div>
+          <div class="opt-body">
+            <div class="opt-label">拍照记录生活</div>
+            <div class="opt-desc">出游、美食、日常随手拍</div>
+          </div>
+          <div class="opt-check"><svg width="12" height="10" viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="opt" data-q="0" data-v="刷视频玩社交">
+          <div class="opt-icon-wrap"><span class="opt-icon">🎵</span></div>
+          <div class="opt-body">
+            <div class="opt-label">刷视频玩社交</div>
+            <div class="opt-desc">小红书、抖音、微信聊天</div>
+          </div>
+          <div class="opt-check"><svg width="12" height="10" viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="opt" data-q="0" data-v="打手游">
+          <div class="opt-icon-wrap"><span class="opt-icon">🎮</span></div>
+          <div class="opt-body">
+            <div class="opt-label">打手游</div>
+            <div class="opt-desc">王者、原神、吃鸡，要丝滑</div>
+          </div>
+          <div class="opt-check"><svg width="12" height="10" viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="opt" data-q="0" data-v="工作效率">
+          <div class="opt-icon-wrap"><span class="opt-icon">💼</span></div>
+          <div class="opt-body">
+            <div class="opt-label">工作效率</div>
+            <div class="opt-desc">开会、文件、多任务切换</div>
+          </div>
+          <div class="opt-check"><svg width="12" height="10" viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="opt" data-q="0" data-v="均衡日常使用">
+          <div class="opt-icon-wrap"><span class="opt-icon">✨</span></div>
+          <div class="opt-body">
+            <div class="opt-label">均衡日常</div>
+            <div class="opt-desc">什么都用，没有特别偏好</div>
+          </div>
+          <div class="opt-check"><svg width="12" height="10" viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+      <button class="btn-next" id="btn-0" disabled onclick="nextScreen()">下一题 →</button>
+    </div>
+
+    <!-- Q2: 最在意什么 -->
+    <div class="screen" id="screen-1">
+      <p class="q-eyebrow">第 2 题</p>
+      <h1 class="q-title">换手机你最想<br>改变什么？</h1>
+      <p class="q-sub">选一个让你最头疼的问题 😤</p>
+      <div class="options">
+        <div class="opt" data-q="1" data-v="电池总是撑不到一天">
+          <div class="opt-icon-wrap"><span class="opt-icon">🔋</span></div>
+          <div class="opt-body"><div class="opt-label">电池撑不到一天</div><div class="opt-desc">到处找充电宝，太烦了</div></div>
+          <div class="opt-check"><svg width="12" height="10" viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="opt" data-q="1" data-v="拍出来的照片不好看">
+          <div class="opt-icon-wrap"><span class="opt-icon">🌅</span></div>
+          <div class="opt-body"><div class="opt-label">拍出来不好看</div><div class="opt-desc">模糊、暗、肤色不对</div></div>
+          <div class="opt-check"><svg width="12" height="10" viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="opt" data-q="1" data-v="用久了很卡">
+          <div class="opt-icon-wrap"><span class="opt-icon">⚡</span></div>
+          <div class="opt-body"><div class="opt-label">用久了变卡</div><div class="opt-desc">半年就开始卡顿，受不了</div></div>
+          <div class="opt-check"><svg width="12" height="10" viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="opt" data-q="1" data-v="屏幕看着眼睛累">
+          <div class="opt-icon-wrap"><span class="opt-icon">👀</span></div>
+          <div class="opt-body"><div class="opt-label">屏幕看着眼睛累</div><div class="opt-desc">亮度低、护眼差、刷新率低</div></div>
+          <div class="opt-check"><svg width="12" height="10" viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="opt" data-q="1" data-v="手机太重太厚">
+          <div class="opt-icon-wrap"><span class="opt-icon">🪶</span></div>
+          <div class="opt-body"><div class="opt-label">太重太厚</div><div class="opt-desc">拿着累，装口袋不方便</div></div>
+          <div class="opt-check"><svg width="12" height="10" viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+      <button class="btn-next" id="btn-1" disabled onclick="nextScreen()">下一题 →</button>
+    </div>
+
+    <!-- Q3: 预算滑块 -->
+    <div class="screen" id="screen-2">
+      <p class="q-eyebrow">第 3 题</p>
+      <h1 class="q-title">打算花多少<br>在手机上？</h1>
+      <p class="q-sub">拖动选择你的预算范围 💰</p>
+      <div class="budget-display">
+        <div><span class="budget-amount" id="budget-val">2000</span><span class="budget-unit"> 元</span></div>
+        <div class="budget-label" id="budget-tier">中端旗舰，性价比之选</div>
+      </div>
+      <div class="slider-wrap">
+        <input type="range" id="budget-slider" min="800" max="8000" step="100" value="2000" oninput="updateBudget(this.value)">
+        <div class="budget-tags"><span>800元</span><span>4000元</span><span>8000元</span></div>
+      </div>
+      <button class="btn-next" id="btn-2" onclick="nextScreen()">下一题 →</button>
+    </div>
+
+    <!-- Q4: 换机频率 -->
+    <div class="screen" id="screen-3">
+      <p class="q-eyebrow">第 4 题</p>
+      <h1 class="q-title">你打算用<br>多久再换？</h1>
+      <p class="q-sub">这影响我给你推荐的配置档次 🔮</p>
+      <div class="options">
+        <div class="opt" data-q="3" data-v="1-2年，手机更新换代快">
+          <div class="opt-icon-wrap"><span class="opt-icon">🔄</span></div>
+          <div class="opt-body"><div class="opt-label">1-2年换一次</div><div class="opt-desc">喜欢尝鲜，追新款</div></div>
+          <div class="opt-check"><svg width="12" height="10" viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="opt" data-q="3" data-v="3年左右">
+          <div class="opt-icon-wrap"><span class="opt-icon">📅</span></div>
+          <div class="opt-body"><div class="opt-label">3年左右</div><div class="opt-desc">用到不得不换为止</div></div>
+          <div class="opt-check"><svg width="12" height="10" viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="opt" data-q="3" data-v="4年以上，用到坏">
+          <div class="opt-icon-wrap"><span class="opt-icon">🏔️</span></div>
+          <div class="opt-body"><div class="opt-label">4年以上</div><div class="opt-desc">能用就用，不喜欢换</div></div>
+          <div class="opt-check"><svg width="12" height="10" viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+      <button class="btn-next" id="btn-3" disabled onclick="nextScreen()">下一题 →</button>
+    </div>
+
+    <!-- Q5: 品牌 -->
+    <div class="screen" id="screen-4">
+      <p class="q-eyebrow">第 5 题</p>
+      <h1 class="q-title">有没有不考虑<br>的品牌？</h1>
+      <p class="q-sub">没有也没关系，选「都可以」就行 😊</p>
+      <div class="options">
+        <div class="opt" data-q="4" data-v="苹果iOS生态，不考虑安卓">
+          <div class="opt-icon-wrap"><span class="opt-icon">🍎</span></div>
+          <div class="opt-body"><div class="opt-label">只考虑苹果</div><div class="opt-desc">iOS生态，用惯了</div></div>
+          <div class="opt-check"><svg width="12" height="10" viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="opt" data-q="4" data-v="安卓阵营，华为小米等">
+          <div class="opt-icon-wrap"><span class="opt-icon">🤖</span></div>
+          <div class="opt-body"><div class="opt-label">安卓就好</div><div class="opt-desc">华为、小米、OPPO等</div></div>
+          <div class="opt-check"><svg width="12" height="10" viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="opt" data-q="4" data-v="都可以，性价比最重要">
+          <div class="opt-icon-wrap"><span class="opt-icon">🎯</span></div>
+          <div class="opt-body"><div class="opt-label">都可以</div><div class="opt-desc">哪个合适买哪个</div></div>
+          <div class="opt-check"><svg width="12" height="10" viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+      <button class="btn-next" id="btn-4" disabled onclick="submitAndLoad()">帮我选！✨</button>
+    </div>
+
+  </div><!-- /screens -->
+
+  <!-- Loading screen -->
+  <div id="screen-loading" style="padding: 20px 20px 40px; position: relative; z-index: 5;">
+    <span class="loading-emoji">🔍</span>
+    <h2 class="loading-title">正在为你匹配…</h2>
+    <p class="loading-sub">综合你的需求，找最适合的手机</p>
+    <div class="loading-steps">
+      <div class="load-step" id="ls-1"><span class="load-icon">📋</span> 分析你的使用场景</div>
+      <div class="load-step" id="ls-2"><span class="load-icon">⚖️</span> 权衡各项优先级</div>
+      <div class="load-step" id="ls-3"><span class="load-icon">📱</span> 在机型库中比对</div>
+      <div class="load-step" id="ls-4"><span class="load-icon">🎯</span> 生成专属推荐</div>
+    </div>
+  </div>
+
+  <!-- Result screen -->
+  <div id="screen-result" style="padding: 20px 20px 40px; position: relative; z-index: 5;">
+    <div class="result-header">
+      <span class="result-emoji">🎉</span>
+      <h2 class="result-title">你的专属推荐来了</h2>
+      <p class="result-sub">根据你的需求，精选 3 款手机</p>
+    </div>
+    <div id="result-cards"></div>
+    <div id="error-box" class="error-box"></div>
+    <button class="retry-btn" onclick="restart()">↩ 重新测一次</button>
+  </div>
+
+</div><!-- /app -->
+
+<script>
+const TOTAL = 5;
+let currentScreen = 0;
+const answers = { budget: 2000 };
+
+// Build progress dots
+const pSteps = document.getElementById('progress-steps');
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'step-dot' + (i === 0 ? ' active' : '');
+  d.id = 'dot-' + i;
+  pSteps.appendChild(d);
+}
+
+function updateProgress(idx) {
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.getElementById('dot-' + i);
+    d.className = 'step-dot' + (i < idx ? ' done' : i === idx ? ' active' : '');
+  }
+  document.getElementById('progress-label').textContent = (idx + 1) + ' / ' + TOTAL;
+}
+
+// 单选题：q3（换机频率）、q4（品牌）
+const SINGLE_SELECT = new Set(['3', '4']);
+
+// Option click — 支持多选（q0 q1）和单选（q3 q4）
+document.querySelectorAll('.opt').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const q = opt.dataset.q;
+    if (SINGLE_SELECT.has(q)) {
+      document.querySelectorAll(`.opt[data-q="${q}"]`).forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      answers['q' + q] = opt.dataset.v;
+    } else {
+      opt.classList.toggle('selected');
+      const selected = [...document.querySelectorAll(`.opt[data-q="${q}"].selected`)]
+        .map(o => o.dataset.v);
+      answers['q' + q] = selected.join('、');
+    }
+    const anySelected = document.querySelector(`.opt[data-q="${q}"].selected`);
+    const btn = document.getElementById('btn-' + q);
+    if (btn) btn.disabled = !anySelected;
+  });
+});
+
+function nextScreen() {
+  const cur = document.getElementById('screen-' + currentScreen);
+  cur.classList.remove('active');
+  currentScreen++;
+  const next = document.getElementById('screen-' + currentScreen);
+  next.classList.add('active');
+  updateProgress(currentScreen);
+  window.scrollTo(0, 0);
+}
+
+function updateBudget(val) {
+  val = parseInt(val);
+  answers.budget = val;
+  document.getElementById('budget-val').textContent = val.toLocaleString();
+  const slider = document.getElementById('budget-slider');
+  const pct = ((val - 800) / (8000 - 800) * 100).toFixed(1);
+  slider.style.setProperty('--pct', pct + '%');
+  const tier = val < 1500 ? '入门级，够用就好' :
+               val < 2500 ? '中端旗舰，性价比之选' :
+               val < 4000 ? '高端旗舰，体验拉满' : '顶级旗舰，最强配置';
+  document.getElementById('budget-tier').textContent = tier;
+}
+updateBudget(2000);
+
+async function submitAndLoad() {
+  // Hide Q screens, show loading
+  document.getElementById('screen-4').classList.remove('active');
+  document.getElementById('progress-steps').closest('header').style.display = 'none';
+  const loading = document.getElementById('screen-loading');
+  loading.classList.add('active');
+  window.scrollTo(0, 0);
+
+  // Animate loading steps
+  const steps = ['ls-1','ls-2','ls-3','ls-4'];
+  for (let i = 0; i < steps.length; i++) {
+    if (i > 0) document.getElementById(steps[i-1]).classList.replace('active','done');
+    document.getElementById(steps[i]).classList.add('active');
+    await delay(900);
+  }
+
+  // Build prompt
+  try {
+    const res = await fetch('/api/recommend', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        usage:    answers.q0 || '均衡日常',
+        pain:     answers.q1 || '综合性能',
+        budget:   answers.budget,
+        duration: answers.q3 || '3年左右',
+        brand:    answers.q4 || '都可以',
+      })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    const phones = data.phones;
+    document.getElementById(steps[steps.length-1]).classList.replace('active','done');
+    await delay(400);
+    showResult(phones);
+  } catch(e) {
+    document.getElementById(steps[steps.length-1]).classList.replace('active','done');
+    await delay(300);
+    showFallback();
+  }
+}
+
+function showResult(phones) {
+  document.getElementById('screen-loading').classList.remove('active');
+  const result = document.getElementById('screen-result');
+  result.classList.add('active');
+
+  const tagColorMap = { coral: 'tag-coral', lav: 'tag-lav', mint: 'tag-mint', amber: 'tag-amber' };
+
+  const html = phones.map(p => `
+    <div class="result-card ${p.topPick ? 'top-pick' : ''}">
+      ${p.topPick ? '<div class="top-badge">⭐ 最推荐</div>' : ''}
+      <div class="card-row">
+        <div class="card-phone-icon" style="background:${p.topPick ? '#FFF0F0' : '#F3F3FA'}">${p.emoji || '📱'}</div>
+        <div>
+          <div class="card-name">${p.name}</div>
+          <span class="card-price">${p.price}</span>
+        </div>
+      </div>
+      <div class="card-reason">${p.reason}</div>
+      <div class="card-tags">
+        ${(p.tags || []).map((t, i) => `<span class="tag ${tagColorMap[p.tagTypes?.[i]] || 'tag-lav'}">${t}</span>`).join('')}
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <a class="btn-buy" href="https://search.jd.com/Search?keyword=` + encodeURIComponent(p.jdKeyword || p.name) + `&enc=utf-8" target="_blank" rel="noopener" style="flex:1;text-decoration:none;text-align:center;">🛒 京东购买</a>
+        <a class="btn-buy btn-tb" href="https://s.taobao.com/search?q=` + encodeURIComponent(p.jdKeyword || p.name) + `" target="_blank" rel="noopener" style="flex:1;text-decoration:none;text-align:center;">🏪 淘宝比价</a>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('result-cards').innerHTML = html;
+  window.scrollTo(0, 0);
+}
+
+function showFallback() {
+  document.getElementById('screen-loading').classList.remove('active');
+  const result = document.getElementById('screen-result');
+  result.classList.add('active');
+
+  // 静态兜底（API 失败时显示）
+  const fallback = [
+    { name: 'iPhone 16 128GB', emoji: '🍎', jdKeyword: 'iPhone 16 128GB',
+      price: '约 5199 元（京东）', topPick: true,
+      reason: '拍照直出就很好看，不用后期修，颜色自然好看；系统长期流畅，用三四年都不卡。日常随拍或拍人像，几乎不会让你失望。',
+      tags: ['拍照好看', '长久流畅', '生态完整'], tagTypes: ['coral','mint','lav'] },
+    { name: '小米 15', emoji: '🔥', jdKeyword: '小米15 手机',
+      price: '约 4499 元（京东）', topPick: false,
+      reason: '屏幕亮度高、护眼、刷新丝滑，打游戏或长时间刷视频都舒服。快充很猛，充一会就能撑很久。',
+      tags: ['性价比高', '屏幕顶级', '游戏流畅'], tagTypes: ['amber','lav','coral'] },
+    { name: '荣耀 Magic7 Pro', emoji: '💜', jdKeyword: '荣耀Magic7 Pro',
+      price: '约 5299 元（京东）', topPick: false,
+      reason: '续航是招牌，充电极快，外出不用担心没电。夜景拍照也好于同价位很多机器，整体体验很均衡。',
+      tags: ['超长续航', '快充给力', '夜景出色'], tagTypes: ['mint','amber','coral'] }
+  ];
+  showResult(fallback);
+}
+
+function restart() {
+  location.reload();
+}
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+</script>
+</body>
+</html>
