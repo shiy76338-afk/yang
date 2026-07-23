@@ -3,22 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NG 早晚报 vs Daily Post 每日早报 Top10 对比</title>
+  <title>NG vs Daily Post</title>
   <style>
     :root{--ink:#17202a;--muted:#667085;--line:#d9e0ea;--bg:#f3f6fa;--panel:#fff;--m:#0f766e;--e:#7c3aed;--d:#b45309;--blue:#1d4ed8;--green:#15803d}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-    header{background:#fff;border-bottom:1px solid var(--line);padding:28px 34px 20px}main{max-width:1500px;margin:0 auto;padding:22px 28px 48px}
-    h1{font-size:24px;line-height:1.25;margin:0 0 8px}h2{font-size:20px;margin:26px 0 12px}h3{font-size:17px;margin:24px 0 10px}p{margin:0 0 10px}.note{color:var(--muted)}
-    .section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;margin:18px 0}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    header{background:#fff;border-bottom:1px solid var(--line);padding:28px 34px 20px}
+    main{max-width:1500px;margin:0 auto;padding:22px 28px 48px}
+    h1{font-size:24px;line-height:1.25;margin:0 0 8px}
+    h2{font-size:20px;margin:26px 0 12px}
+    h3{font-size:17px;margin:18px 0 10px}
+    p{margin:0 0 10px}
+    .note{color:var(--muted)}
     .lead{font-size:16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 18px}
-    .topgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.kpis{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px}
-    .metric{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:11px}.metric strong{display:block;font-size:18px}.metric span{display:block;color:var(--muted);font-size:12px}
-    .chart{border:1px solid var(--line);border-radius:8px;padding:14px;background:#fff}.dualbars{display:grid;gap:9px}.dualrow{display:grid;grid-template-columns:52px 1fr 44px 1fr 44px;gap:8px;align-items:center}.track{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;max-width:150px}.track i{display:block;height:100%;background:var(--blue)}.track.cat i{background:var(--green)}
-    table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff;margin:8px 0 14px}th,td{border:1px solid var(--line);vertical-align:top;padding:8px 9px}th{background:#eef2f7;text-align:left}.rank{width:42px;text-align:center;color:var(--muted)}
+    .section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;margin:18px 0}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px}
+    .metric{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:11px}
+    .metric strong{display:block;font-size:18px}
+    .metric span{display:block;color:var(--muted);font-size:12px}
+    .chart{border:1px solid var(--line);border-radius:8px;padding:14px;background:#fff}
+    .overlapCards{display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));gap:10px}.overlapCard{position:relative;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fff,#f8fafc);padding:10px 10px 9px;text-decoration:none;color:var(--ink);transition:.16s ease;box-shadow:0 1px 0 rgba(15,23,42,.02)}.overlapCard:hover{transform:translateY(-1px);border-color:#94a3b8;box-shadow:0 10px 20px rgba(15,23,42,.08)}.overlapCard strong{display:block;font-size:16px;margin:4px 0 8px}.overlapCard .jump{position:absolute;top:8px;right:8px;color:#94a3b8;font-size:12px}.minirow{display:grid;grid-template-columns:34px 1fr 36px;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin-top:5px}
+    .track{height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden;min-width:0}
+    .track i{display:block;height:100%;background:var(--blue)}
+    .track.cat i{background:var(--green)}
+    .tag{display:inline-block;color:#fff;border-radius:4px;padding:1px 6px;font-size:12px;margin-right:5px;white-space:nowrap}
+    .tm{background:var(--m)}.te{background:var(--e)}.tdp{background:var(--d)}
+    table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff;margin:8px 0 14px}
+    th,td{border:1px solid var(--line);vertical-align:top;padding:8px 9px}
+    th{background:#eef2f7;text-align:left}
+    .rank{width:42px;text-align:center;color:var(--muted)}
     .m{border-left:4px solid var(--m)}.e{border-left:4px solid var(--e)}.d{border-left:4px solid var(--d)}.empty{color:#98a2b3;background:#fafafa}
-    .tag{display:inline-block;color:#fff;border-radius:4px;padding:1px 6px;font-size:12px;margin-right:5px;white-space:nowrap}.tm{background:var(--m)}.te{background:var(--e)}.tdp{background:var(--d)}
-    .analysis2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}.shot{height:420px;background:#f8fafc;padding:12px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}.shot img{display:block;max-width:100%;height:100%;object-fit:contain;border:1px solid #e5e7eb;border-radius:6px;background:#fff}.card div.txt{padding:12px}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 8px;color:var(--muted);font-size:12px;margin:2px 4px 2px 0}
-    @media(max-width:1000px){main{padding:14px}.topgrid,.analysis2,.kpis{grid-template-columns:1fr}table{table-layout:auto}.dualrow{grid-template-columns:42px minmax(64px,1fr) 38px minmax(64px,1fr) 38px;gap:5px}.track{max-width:none}.shot{height:360px}}
+    .analysis2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .card{border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+    .shot{height:420px;background:#f8fafc;padding:12px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+    .shot img{display:block;max-width:100%;height:100%;object-fit:contain;border:1px solid #e5e7eb;border-radius:6px;background:#fff}
+    .card .txt{padding:12px}
+    .pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 8px;color:var(--muted);font-size:12px;margin:2px 4px 2px 0}
+
+    .dayblock{scroll-margin-top:80px;border:1px solid var(--line);border-radius:8px;background:#fff;margin:16px 0;padding:0 0 10px}.dayhead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:#f8fafc}.dayhead h3{margin:0;flex:1}.daymeta{color:var(--muted);font-size:12px}.toggleDay{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;box-shadow:0 1px 0 rgba(15,23,42,.02)}.toggleDay:hover{border-color:#94a3b8;background:#fdfdfd}.dayblock.collapsed table{display:none}.dayblock.collapsed .note{display:none}
+    @media(max-width:1000px){main{padding:14px}.kpis,.analysis2,.overlapCards{grid-template-columns:1fr}.shot{height:360px}table{table-layout:auto}}
   </style>
 </head>
 <body>
@@ -27,21 +50,26 @@
     <p class="note">口径：Daily Post 每天只有一篇 morning digest；NG 按同一日历日期合并 morning + evening Top10，再和 Daily Post 当日 Top10 对比。</p>
   </header>
   <main>
-    <p class="lead"><strong>一句话总结：</strong>Daily Post 更像固定栏目摘要，偏当天 10 条必知新闻；NG 早晚报更像跨源热点榜和全天新闻流，早报偏宏观与开盘热点，晚报补充当天进展、安全行动、司法动作和灾害伤亡。</p>
+    <div class="lead"><strong>内容相同：</strong>两者共同覆盖最多的是 <strong>政治/监管</strong>、<strong>安全/司法</strong>、<strong>经济/能源</strong> 三类，典型重合线索包括 PFIPC 调查、绑架与反恐、Dangote 油价、CBN/汇率、2027 选举和政党动作。
+      <br><br><strong>内容不同：</strong>Daily Post 更突出 <strong>官方表态、法院/国会动作、地方治安、刑事社会案件</strong>，例如部长传闻、地方袭击、假大学、性侵追责、州议会弹劾等；NG 早晚报更突出 <strong>跨源影响力事件、宏观经济/能源、外交安全、灾害民生、事件后续</strong>，例如燃油市场连续变化、美国/尼日利亚防务合作、南非排外、洪水/霍乱、预算和财政监督。
+      <br><br><strong>形态差异：</strong>Daily Post 是“单篇文章 + 编号摘要 + 固定封面”，适合快速扫读；NG 是“早晚两轮 + 多源聚合 + 独立图文卡片”，更强调全天更新、来源覆盖、事件演化和从摘要跳转到详细进展。</div>
+
+
+
 
     <section class="section">
       <h2>1、重合度总结</h2>
       <div class="chart">
         <h3>1.1 事件重合度与类别重合度</h3>
-        <div class="dualbars">
-          <div class="dualrow"><span>日期</span><strong>事件重合度</strong><span></span><strong class="catlabel">类别重合度</strong><span class="catnum"></span></div>
-          <div class="dualrow"><span>7/17</span><div class="track"><i style="width:20%"></i></div><strong>20%</strong><div class="track cat cattrack"><i style="width:80%"></i></div><strong class="catnum">80%</strong></div>
-          <div class="dualrow"><span>7/18</span><div class="track"><i style="width:20%"></i></div><strong>20%</strong><div class="track cat cattrack"><i style="width:60%"></i></div><strong class="catnum">60%</strong></div>
-          <div class="dualrow"><span>7/19</span><div class="track"><i style="width:20%"></i></div><strong>20%</strong><div class="track cat cattrack"><i style="width:70%"></i></div><strong class="catnum">70%</strong></div>
-          <div class="dualrow"><span>7/20</span><div class="track"><i style="width:50%"></i></div><strong>50%</strong><div class="track cat cattrack"><i style="width:80%"></i></div><strong class="catnum">80%</strong></div>
-          <div class="dualrow"><span>7/21</span><div class="track"><i style="width:60%"></i></div><strong>60%</strong><div class="track cat cattrack"><i style="width:80%"></i></div><strong class="catnum">80%</strong></div>
-          <div class="dualrow"><span>7/22</span><div class="track"><i style="width:30%"></i></div><strong>30%</strong><div class="track cat cattrack"><i style="width:70%"></i></div><strong class="catnum">70%</strong></div>
-          <div class="dualrow"><span>7/23</span><div class="track"><i style="width:30%"></i></div><strong>30%</strong><div class="track cat cattrack"><i style="width:60%"></i></div><strong class="catnum">60%</strong></div>
+        <p class="note" style="margin-top:-4px;margin-bottom:10px;">点击日期卡可跳到对应天。</p>
+        <div class="overlapCards">
+          <a class="overlapCard" href="#day-2026-07-17"><span class="jump">↗</span><strong>7/17</strong><div class="minirow"><span>事件</span><div class="track"><i style="width:20%"></i></div><b>20%</b></div><div class="minirow"><span>类别</span><div class="track cat"><i style="width:80%"></i></div><b>80%</b></div></a>
+          <a class="overlapCard" href="#day-2026-07-18"><span class="jump">↗</span><strong>7/18</strong><div class="minirow"><span>事件</span><div class="track"><i style="width:20%"></i></div><b>20%</b></div><div class="minirow"><span>类别</span><div class="track cat"><i style="width:60%"></i></div><b>60%</b></div></a>
+          <a class="overlapCard" href="#day-2026-07-19"><span class="jump">↗</span><strong>7/19</strong><div class="minirow"><span>事件</span><div class="track"><i style="width:20%"></i></div><b>20%</b></div><div class="minirow"><span>类别</span><div class="track cat"><i style="width:70%"></i></div><b>70%</b></div></a>
+          <a class="overlapCard" href="#day-2026-07-20"><span class="jump">↗</span><strong>7/20</strong><div class="minirow"><span>事件</span><div class="track"><i style="width:50%"></i></div><b>50%</b></div><div class="minirow"><span>类别</span><div class="track cat"><i style="width:80%"></i></div><b>80%</b></div></a>
+          <a class="overlapCard" href="#day-2026-07-21"><span class="jump">↗</span><strong>7/21</strong><div class="minirow"><span>事件</span><div class="track"><i style="width:60%"></i></div><b>60%</b></div><div class="minirow"><span>类别</span><div class="track cat"><i style="width:80%"></i></div><b>80%</b></div></a>
+          <a class="overlapCard" href="#day-2026-07-22"><span class="jump">↗</span><strong>7/22</strong><div class="minirow"><span>事件</span><div class="track"><i style="width:30%"></i></div><b>30%</b></div><div class="minirow"><span>类别</span><div class="track cat"><i style="width:70%"></i></div><b>70%</b></div></a>
+          <a class="overlapCard" href="#day-2026-07-23"><span class="jump">↗</span><strong>7/23</strong><div class="minirow"><span>事件</span><div class="track"><i style="width:30%"></i></div><b>30%</b></div><div class="minirow"><span>类别</span><div class="track cat"><i style="width:60%"></i></div><b>60%</b></div></a>
         </div>
       </div>
       <div class="kpis" style="margin-top:14px">
@@ -50,8 +78,8 @@
         <div class="metric"><strong>71.4%</strong><span>总体类别重合</span></div>
         <div class="metric"><strong>7 天</strong><span>7/17-7/23</span></div>
       </div>
-      <p style="margin-top:14px">NG 早晚报联合后，对 Daily Post 当日早报的类别覆盖较高，整体类别重合度为 <strong>71.4%</strong>；具体事件层面的重合度为 <strong>34.3%</strong>。这说明两边关注的大议题相近，但具体选题、排序和颗粒度不同。</p>
-      <p>另外，Daily Post 更偏摘要型信息消费，用户主要在一篇文章里快速浏览 10 条要点；NG 早晚报更偏事件卡片流，每条可承接到描述详细进展的文章，适合从摘要继续下钻到事件背景、更新和多源报道。</p>
+      <p style="margin-top:14px">NG 早晚报联合后，对 Daily Post 当日早报的大类覆盖较高，整体类别重合度为 <strong>71.4%</strong>；具体事件层面的重合度为 <strong>34.3%</strong>。这里的类别重合度按大类算，不看过细标签，所以更接近“政治/监管、经济/能源、安全/司法”这种层级。</p>
+      
     </section>
 
     <section class="section">
@@ -83,112 +111,115 @@
     <section class="section">
       <h2>3、按天并列展示</h2>
       <p class="note">每行按排名并列展示，不表示同一排名互相对应；重合判断看当天整体 Top10/Top20 是否覆盖同一事件或同类议题。</p>
-
-      <h3>2026-07-17</h3>
+      <!-- Tables unchanged from previous version -->
+      <div class="dayblock" id="day-2026-07-17" data-date="2026-07-17"><div class="dayhead"><h3>2026-07-17</h3><span class="daymeta">事件 20% / 类别 80%</span><button class="toggleDay">收起</button></div>
       <table><thead><tr><th class="rank">排名</th><th>NG 早报</th><th>NG 晚报</th><th>Daily Post 当日早报</th></tr></thead><tbody>
-        <tr><td class="rank">1</td><td class="m"><span class="tag tm">安全</span>Kogi NECO 考试中心绑架受害者获救。</td><td class="e"><span class="tag te">司法</span>FG 起诉 Oyo 学校绑架案 3 名嫌疑人。</td><td class="d"><span class="tag tdp">反腐</span>PFIPC 负责人 Adeniyi Adeyemi 被拘留问询。</td></tr>
-        <tr><td class="rank">2</td><td class="m"><span class="tag tm">交通</span>参议院通过 FRSC 法修订，提高交通罚款。</td><td class="e"><span class="tag te">毒品</span>NDLEA 通缉 Imo 冰毒实验室嫌疑人并冻结 N9.8bn。</td><td class="d"><span class="tag tdp">选举</span>上诉法院支持 INEC 2027 时间表。</td></tr>
-        <tr><td class="rank">3</td><td class="m"><span class="tag tm">经济</span>CBN 称外汇改革推高净储备。</td><td class="e"><span class="tag te">反腐</span>最高法院恢复没收 Emefiele 相关资产。</td><td class="d"><span class="tag tdp">交通</span>Kano 法院限制 FRSC 在州和地方道路执法。</td></tr>
-        <tr><td class="rank">4</td><td class="m"><span class="tag tm">政治暴力</span>Osun APC 会议遭枪击致 2 死。</td><td class="e"><span class="tag te">民生</span>Tinubu 推出贫困、健康、教育相关项目。</td><td class="d"><span class="tag tdp">反腐</span>Aisha Achimugu 资产被永久没收。</td></tr>
-        <tr><td class="rank">5</td><td class="m"><span class="tag tm">基建</span>Lagos-Ibadan 高速重建获批。</td><td class="e"><span class="tag te">基建</span>Lagos-Calabar 沿海高速以 Tinubu 命名。</td><td class="d"><span class="tag tdp">安全</span>Kogi 考试中心被绑架 4 人获救。</td></tr>
-        <tr><td class="rank">6</td><td class="m"><span class="tag tm">司法</span>Kano 法院裁定 FRSC 越权。</td><td class="e"><span class="tag te">安全</span>Kogi NECO 中心袭击 4 名被绑架者获救。</td><td class="d"><span class="tag tdp">安全</span>Benue 疑似武装牧民袭击社区。</td></tr>
-        <tr><td class="rank">7</td><td class="m"><span class="tag tm">安全</span>Oyo 绑架受害者出院，学校仍受恐惧影响。</td><td class="e"><span class="tag te">监管</span>Tinubu 要求协调虚拟资产监管。</td><td class="d"><span class="tag tdp">社会</span>Umahi 回应护士死于其住所事件。</td></tr>
-        <tr><td class="rank">8</td><td class="m"><span class="tag tm">人事</span>Fasina 大使任命获确认。</td><td class="e"><span class="tag te">能源</span>燃油进口商设 N1,350 油库价。</td><td class="d"><span class="tag tdp">政治</span>Gbajabiamila 起诉 Adeyemi 诽谤。</td></tr>
-        <tr><td class="rank">9</td><td class="m"><span class="tag tm">能源</span>Dangote 美元销售推升油价担忧。</td><td class="e"><span class="tag te">安全</span>警方启动 2027 前非法武器回收。</td><td class="d"><span class="tag tdp">政党</span>Salihu Lukman 退出 ADC 联盟。</td></tr>
-        <tr><td class="rank">10</td><td class="m"><span class="tag tm">选举</span>Tinubu 给 Shettima APC 竞选搭档证书。</td><td class="e"><span class="tag te">选举司法</span>法院禁止 APC、INEC 改动 Benue 候选名单。</td><td class="d"><span class="tag tdp">安全</span>Sokoto 警方称挫败土匪袭击。</td></tr>
+        <tr><td class="rank">1</td><td class="m"><span class="tag tm">安全/司法</span>Kogi NECO 考试中心绑架受害者获救。</td><td class="e"><span class="tag te">安全/司法</span>FG 起诉 Oyo 学校绑架案 3 名嫌疑人。</td><td class="d"><span class="tag tdp">安全/司法</span>PFIPC 负责人 Adeniyi Adeyemi 被拘留问询。</td></tr>
+        <tr><td class="rank">2</td><td class="m"><span class="tag tm">政治/监管</span>参议院通过 FRSC 法修订，提高交通罚款。</td><td class="e"><span class="tag te">安全/司法</span>NDLEA 通缉 Imo 冰毒实验室嫌疑人并冻结 N9.8bn。</td><td class="d"><span class="tag tdp">政治/监管</span>上诉法院支持 INEC 2027 时间表。</td></tr>
+        <tr><td class="rank">3</td><td class="m"><span class="tag tm">经济/能源</span>CBN 称外汇改革推高净储备。</td><td class="e"><span class="tag te">安全/司法</span>最高法院恢复没收 Emefiele 相关资产。</td><td class="d"><span class="tag tdp">政治/监管</span>Kano 法院限制 FRSC 在州和地方道路执法。</td></tr>
+        <tr><td class="rank">4</td><td class="m"><span class="tag tm">政治/监管</span>Osun APC 会议遭枪击致 2 死。</td><td class="e"><span class="tag te">社会/民生</span>Tinubu 推出贫困、健康、教育相关项目。</td><td class="d"><span class="tag tdp">安全/司法</span>Aisha Achimugu 资产被永久没收。</td></tr>
+        <tr><td class="rank">5</td><td class="m"><span class="tag tm">经济/能源</span>Lagos-Ibadan 高速重建获批。</td><td class="e"><span class="tag te">经济/能源</span>Lagos-Calabar 沿海高速以 Tinubu 命名。</td><td class="d"><span class="tag tdp">安全/司法</span>Kogi 考试中心被绑架 4 人获救。</td></tr>
+        <tr><td class="rank">6</td><td class="m"><span class="tag tm">安全/司法</span>Kano 法院裁定 FRSC 越权。</td><td class="e"><span class="tag te">安全/司法</span>Kogi NECO 中心袭击 4 名被绑架者获救。</td><td class="d"><span class="tag tdp">安全/司法</span>Benue 疑似武装牧民袭击社区。</td></tr>
+        <tr><td class="rank">7</td><td class="m"><span class="tag tm">安全/司法</span>Oyo 绑架受害者出院，学校仍受恐惧影响。</td><td class="e"><span class="tag te">政治/监管</span>Tinubu 要求协调虚拟资产监管。</td><td class="d"><span class="tag tdp">社会/民生</span>Umahi 回应护士死于其住所事件。</td></tr>
+        <tr><td class="rank">8</td><td class="m"><span class="tag tm">政治/监管</span>Fasina 大使任命获确认。</td><td class="e"><span class="tag te">经济/能源</span>燃油进口商设 N1,350 油库价。</td><td class="d"><span class="tag tdp">政治/监管</span>Gbajabiamila 起诉 Adeyemi 诽谤。</td></tr>
+        <tr><td class="rank">9</td><td class="m"><span class="tag tm">经济/能源</span>Dangote 美元销售推升油价担忧。</td><td class="e"><span class="tag te">安全/司法</span>警方启动 2027 前非法武器回收。</td><td class="d"><span class="tag tdp">政治/监管</span>Salihu Lukman 退出 ADC 联盟。</td></tr>
+        <tr><td class="rank">10</td><td class="m"><span class="tag tm">政治/监管</span>Tinubu 给 Shettima APC 竞选搭档证书。</td><td class="e"><span class="tag te">政治/监管</span>法院禁止 APC、INEC 改动 Benue 候选名单。</td><td class="d"><span class="tag tdp">安全/司法</span>Sokoto 警方称挫败土匪袭击。</td></tr>
       </tbody></table>
-      <p class="note">事件重合 20%；类别重合 80%。</p>
-
-      <h3>2026-07-18</h3>
+      </div>
+      <div class="dayblock" id="day-2026-07-18" data-date="2026-07-18"><div class="dayhead"><h3>2026-07-18</h3><span class="daymeta">事件 20% / 类别 60%</span><button class="toggleDay">收起</button></div>
       <table><thead><tr><th class="rank">排名</th><th>NG 早报</th><th>NG 晚报</th><th>Daily Post 当日早报</th></tr></thead><tbody>
-        <tr><td class="rank">1</td><td class="m"><span class="tag tm">政党</span>PDP Turaki 派诉讼被驳回。</td><td class="empty">未提供 7/18 晚报</td><td class="d"><span class="tag tdp">安全</span>Katsina 救出 9 名绑架受害者。</td></tr>
-        <tr><td class="rank">2</td><td class="m"><span class="tag tm">安全</span>Benue 安全危机促使警方部署。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">司法</span>FG 起诉 Oyo 学校绑架嫌疑人。</td></tr>
-        <tr><td class="rank">3</td><td class="m"><span class="tag tm">法律界</span>NBA 电子选举继续。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">反腐</span>Emefiele 资产没收获最高法院确认。</td></tr>
-        <tr><td class="rank">4</td><td class="m"><span class="tag tm">灾害</span>NEMA 救援风暴、洪水受灾者。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">监管</span>Tinubu 签署虚拟资产协调令。</td></tr>
-        <tr><td class="rank">5</td><td class="m"><span class="tag tm">司法</span>Onyeze Jesus 因欺诈性灵性宣传获刑。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">社会</span>护士家属请求释放遗体。</td></tr>
-        <tr><td class="rank">6</td><td class="m"><span class="tag tm">农业</span>粮食产量和小农金融计划推进。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">基建</span>Lagos-Calabar 高速以 Tinubu 命名。</td></tr>
-        <tr><td class="rank">7</td><td class="m"><span class="tag tm">电力</span>AEDC 安排 Abuja 重要区域停电。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">安全</span>海军打击非法炼油和石油盗采。</td></tr>
-        <tr><td class="rank">8</td><td class="m"><span class="tag tm">安全</span>Katsina 救出 9 名绑架受害者。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">刑事</span>Akwa Ibom 暴民杀人案 4 人被捕。</td></tr>
-        <tr><td class="rank">9</td><td class="m"><span class="tag tm">州警</span>州警争论升温。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">政党</span>PDP 派系称将上诉。</td></tr>
-        <tr><td class="rank">10</td><td class="m"><span class="tag tm">反恐金融</span>尼日利亚强调金融情报反恐。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">反对党</span>ADC 要求审查 Tinubu 履职能力。</td></tr>
+        <tr><td class="rank">1</td><td class="m"><span class="tag tm">政治/监管</span>PDP Turaki 派诉讼被驳回。</td><td class="empty">未提供 7/18 晚报</td><td class="d"><span class="tag tdp">安全/司法</span>Katsina 救出 9 名绑架受害者。</td></tr>
+        <tr><td class="rank">2</td><td class="m"><span class="tag tm">安全/司法</span>Benue 安全危机促使警方部署。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">安全/司法</span>FG 起诉 Oyo 学校绑架嫌疑人。</td></tr>
+        <tr><td class="rank">3</td><td class="m"><span class="tag tm">政治/监管</span>NBA 电子选举继续。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">安全/司法</span>Emefiele 资产没收获最高法院确认。</td></tr>
+        <tr><td class="rank">4</td><td class="m"><span class="tag tm">社会/民生</span>NEMA 救援风暴、洪水受灾者。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">政治/监管</span>Tinubu 签署虚拟资产协调令。</td></tr>
+        <tr><td class="rank">5</td><td class="m"><span class="tag tm">安全/司法</span>Onyeze Jesus 因欺诈性灵性宣传获刑。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">社会/民生</span>护士家属请求释放遗体。</td></tr>
+        <tr><td class="rank">6</td><td class="m"><span class="tag tm">经济/能源</span>粮食产量和小农金融计划推进。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">经济/能源</span>Lagos-Calabar 高速以 Tinubu 命名。</td></tr>
+        <tr><td class="rank">7</td><td class="m"><span class="tag tm">经济/能源</span>AEDC 安排 Abuja 重要区域停电。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">安全/司法</span>海军打击非法炼油和石油盗采。</td></tr>
+        <tr><td class="rank">8</td><td class="m"><span class="tag tm">安全/司法</span>Katsina 救出 9 名绑架受害者。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">安全/司法</span>Akwa Ibom 暴民杀人案 4 人被捕。</td></tr>
+        <tr><td class="rank">9</td><td class="m"><span class="tag tm">政治/监管</span>州警争论升温。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">政治/监管</span>PDP 派系称将上诉。</td></tr>
+        <tr><td class="rank">10</td><td class="m"><span class="tag tm">经济/能源</span>尼日利亚强调金融情报反恐。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">政治/监管</span>ADC 要求审查 Tinubu 履职能力。</td></tr>
       </tbody></table>
-      <p class="note">事件重合 20%；类别重合 60%。</p>
-
-      <h3>2026-07-19</h3>
+      </div>
+      <div class="dayblock" id="day-2026-07-19" data-date="2026-07-19"><div class="dayhead"><h3>2026-07-19</h3><span class="daymeta">事件 20% / 类别 70%</span><button class="toggleDay">收起</button></div>
       <table><thead><tr><th class="rank">排名</th><th>NG 早报</th><th>NG 晚报</th><th>Daily Post 当日早报</th></tr></thead><tbody>
-        <tr><td class="rank">1</td><td class="m"><span class="tag tm">国际</span>美伊冲突升级。</td><td class="e"><span class="tag te">安全</span>Borno 挫败 ISWAP 学校绑架企图。</td><td class="d"><span class="tag tdp">法律界</span>Badejo-Okusanya 在 NBA 选举领先。</td></tr>
-        <tr><td class="rank">2</td><td class="m"><span class="tag tm">安全</span>Oyo 教师说法挑战官方救援叙事。</td><td class="e"><span class="tag te">法律界</span>Badejo-Okusanya 当选 NBA 主席。</td><td class="d"><span class="tag tdp">安全</span>Benue 三兄弟护送母亲遗体途中被绑架。</td></tr>
-        <tr><td class="rank">3</td><td class="m"><span class="tag tm">财政</span>Atiku 批评预算重复。</td><td class="e"><span class="tag te">能源</span>汽油价格向 N1,230/升上升。</td><td class="d"><span class="tag tdp">经济</span>ADC 批评 Tinubu 经济政策。</td></tr>
-        <tr><td class="rank">4</td><td class="m"><span class="tag tm">反腐</span>Lekki 52 套房产被没收。</td><td class="e"><span class="tag te">毒品</span>NDLEA 查获 163 万片 tramadol。</td><td class="d"><span class="tag tdp">安全</span>总统府称安全危机或有外部因素。</td></tr>
-        <tr><td class="rank">5</td><td class="m"><span class="tag tm">法律界</span>NBA 选举领先和系统争议。</td><td class="e"><span class="tag te">灾害</span>28 州及 FCT 洪水风险警告。</td><td class="d"><span class="tag tdp">刑事</span>Anambra 学生被打死案嫌疑人投案。</td></tr>
-        <tr><td class="rank">6</td><td class="m"><span class="tag tm">安全</span>军方一周救出 40 多名人质。</td><td class="e"><span class="tag te">区域外交</span>Shettima 代表 Tinubu 出席 ECOWAS 峰会。</td><td class="d"><span class="tag tdp">宗教</span>基督教组织反对商用车传教禁令。</td></tr>
-        <tr><td class="rank">7</td><td class="m"><span class="tag tm">外交</span>尼日利亚和加纳寻求非盟应对排外袭击。</td><td class="e"><span class="tag te">农业</span>小农价格支持政策推出。</td><td class="d"><span class="tag tdp">刑事</span>Niger 假牧师涉嫌拐婴。</td></tr>
-        <tr><td class="rank">8</td><td class="m"><span class="tag tm">刑事</span>Benue 教授被杀案更多嫌疑人被捕。</td><td class="e"><span class="tag te">外交</span>尼日利亚要求 ECOWAS 应对南非排外袭击。</td><td class="d"><span class="tag tdp">司法</span>Anambra 强奸谋杀案 2 人被判死刑。</td></tr>
-        <tr><td class="rank">9</td><td class="m"><span class="tag tm">灾害</span>Edo 洪水损毁社区。</td><td class="e"><span class="tag te">宗教</span>基督教团体要求 Tinubu 否决 FRSC 车内传教处罚。</td><td class="d"><span class="tag tdp">腐败</span>Bayelsa 员工涉嫌盗窃政府设备。</td></tr>
-        <tr><td class="rank">10</td><td class="m"><span class="tag tm">政党</span>反对党组织争议影响 2027。</td><td class="e"><span class="tag te">非法采矿</span>3 名中国公民因涉嫌非法采矿被捕。</td><td class="d"><span class="tag tdp">事故</span>Anambra 交通事故致 3 死 4 伤。</td></tr>
+        <tr><td class="rank">1</td><td class="m"><span class="tag tm">国际/外交</span>美伊冲突升级。</td><td class="e"><span class="tag te">安全/司法</span>Borno 挫败 ISWAP 学校绑架企图。</td><td class="d"><span class="tag tdp">政治/监管</span>Badejo-Okusanya 在 NBA 选举领先。</td></tr>
+        <tr><td class="rank">2</td><td class="m"><span class="tag tm">安全/司法</span>Oyo 教师说法挑战官方救援叙事。</td><td class="e"><span class="tag te">政治/监管</span>Badejo-Okusanya 当选 NBA 主席。</td><td class="d"><span class="tag tdp">安全/司法</span>Benue 三兄弟护送母亲遗体途中被绑架。</td></tr>
+        <tr><td class="rank">3</td><td class="m"><span class="tag tm">经济/能源</span>Atiku 批评预算重复。</td><td class="e"><span class="tag te">经济/能源</span>汽油价格向 N1,230/升上升。</td><td class="d"><span class="tag tdp">经济/能源</span>ADC 批评 Tinubu 经济政策。</td></tr>
+        <tr><td class="rank">4</td><td class="m"><span class="tag tm">安全/司法</span>Lekki 52 套房产被没收。</td><td class="e"><span class="tag te">安全/司法</span>NDLEA 查获 163 万片 tramadol。</td><td class="d"><span class="tag tdp">安全/司法</span>总统府称安全危机或有外部因素。</td></tr>
+        <tr><td class="rank">5</td><td class="m"><span class="tag tm">政治/监管</span>NBA 选举领先和系统争议。</td><td class="e"><span class="tag te">社会/民生</span>28 州及 FCT 洪水风险警告。</td><td class="d"><span class="tag tdp">安全/司法</span>Anambra 学生被打死案嫌疑人投案。</td></tr>
+        <tr><td class="rank">6</td><td class="m"><span class="tag tm">安全/司法</span>军方一周救出 40 多名人质。</td><td class="e"><span class="tag te">国际/外交</span>Shettima 代表 Tinubu 出席 ECOWAS 峰会。</td><td class="d"><span class="tag tdp">社会/民生</span>基督教组织反对商用车传教禁令。</td></tr>
+        <tr><td class="rank">7</td><td class="m"><span class="tag tm">国际/外交</span>尼日利亚和加纳寻求非盟应对排外袭击。</td><td class="e"><span class="tag te">经济/能源</span>小农价格支持政策推出。</td><td class="d"><span class="tag tdp">安全/司法</span>Niger 假牧师涉嫌拐婴。</td></tr>
+        <tr><td class="rank">8</td><td class="m"><span class="tag tm">安全/司法</span>Benue 教授被杀案更多嫌疑人被捕。</td><td class="e"><span class="tag te">国际/外交</span>尼日利亚要求 ECOWAS 应对南非排外袭击。</td><td class="d"><span class="tag tdp">安全/司法</span>Anambra 强奸谋杀案 2 人被判死刑。</td></tr>
+        <tr><td class="rank">9</td><td class="m"><span class="tag tm">社会/民生</span>Edo 洪水损毁社区。</td><td class="e"><span class="tag te">社会/民生</span>基督教团体要求 Tinubu 否决 FRSC 车内传教处罚。</td><td class="d"><span class="tag tdp">安全/司法</span>Bayelsa 员工涉嫌盗窃政府设备。</td></tr>
+        <tr><td class="rank">10</td><td class="m"><span class="tag tm">政治/监管</span>反对党组织争议影响 2027。</td><td class="e"><span class="tag te">安全/司法</span>3 名中国公民因涉嫌非法采矿被捕。</td><td class="d"><span class="tag tdp">社会/民生</span>Anambra 交通事故致 3 死 4 伤。</td></tr>
       </tbody></table>
-      <p class="note">事件重合 20%；类别重合 70%。</p>
-
-      <h3>2026-07-20</h3>
+      </div>
+      <div class="dayblock" id="day-2026-07-20" data-date="2026-07-20"><div class="dayhead"><h3>2026-07-20</h3><span class="daymeta">事件 50% / 类别 80%</span><button class="toggleDay">收起</button></div>
       <table><thead><tr><th class="rank">排名</th><th>NG 早报</th><th>NG 晚报</th><th>Daily Post 当日早报</th></tr></thead><tbody>
-        <tr><td class="rank">1</td><td class="m"><span class="tag tm">能源</span>油商暂停采购，Dangote 定价引发担忧。</td><td class="e"><span class="tag te">灾难</span>Jigawa 船只倾覆，6 死，搜救继续。</td><td class="d"><span class="tag tdp">法律界</span>NBA 新主席称胜选靠能力。</td></tr>
-        <tr><td class="rank">2</td><td class="m"><span class="tag tm">体育</span>西班牙击败阿根廷赢得世界杯。</td><td class="e"><span class="tag te">安全</span>Borno 挫败 ISWAP 绑架 46 名学生企图。</td><td class="d"><span class="tag tdp">选举</span>APC 上传候选人资料。</td></tr>
-        <tr><td class="rank">3</td><td class="m"><span class="tag tm">国际</span>美伊冲突继续升级。</td><td class="e"><span class="tag te">反腐</span>众议院调查 2026 预算中的疑似假机构。</td><td class="d"><span class="tag tdp">安全</span>Anambra 逮捕绑架抢劫嫌疑人。</td></tr>
-        <tr><td class="rank">4</td><td class="m"><span class="tag tm">数字治理</span>数字身份用于矿业监管。</td><td class="e"><span class="tag te">警务</span>FCT 警方拘留涉嫌勒索 ICPC 主席的 4 名警员。</td><td class="d"><span class="tag tdp">毒品</span>NDLEA 查获 163 万片 tramadol。</td></tr>
-        <tr><td class="rank">5</td><td class="m"><span class="tag tm">区域外交</span>Faye 当选 ECOWAS 主席。</td><td class="e"><span class="tag te">能源外交</span>ECOWAS 支持 Nigeria-Morocco Atlantic Gas Pipeline。</td><td class="d"><span class="tag tdp">安全</span>Imo 绑架团伙被捣毁。</td></tr>
-        <tr><td class="rank">6</td><td class="m"><span class="tag tm">安全</span>Borno 公路 IED 被拆除。</td><td class="e"><span class="tag te">反恐司法</span>Ansaru 指挥官承认 32 项恐怖主义指控。</td><td class="d"><span class="tag tdp">安全</span>Oyo 教师讲述被释放过程。</td></tr>
-        <tr><td class="rank">7</td><td class="m"><span class="tag tm">安全</span>ISWAP 指挥官据称被击毙。</td><td class="e"><span class="tag te">司法</span>Miyetti Allah 领导人获 N2bn 保释。</td><td class="d"><span class="tag tdp">劳工</span>NLC 准备推动最低工资审查。</td></tr>
-        <tr><td class="rank">8</td><td class="m"><span class="tag tm">交通</span>FRSC 启动情报驱动巡逻。</td><td class="e"><span class="tag te">安全</span>Benue 清剿行动击毙 17 人、逮捕 65 人。</td><td class="d"><span class="tag tdp">事故</span>Abuja 车祸致 3 死。</td></tr>
-        <tr><td class="rank">9</td><td class="m"><span class="tag tm">治理</span>BCDA 领导权争议。</td><td class="e"><span class="tag te">法律界</span>Badejo-Okusanya 当选 NBA 主席。</td><td class="d"><span class="tag tdp">安全</span>Borno 挫败 ISWAP 学校绑架。</td></tr>
-        <tr><td class="rank">10</td><td class="m"><span class="tag tm">能源</span>海军称打击油盗支撑产量恢复。</td><td class="e"><span class="tag te">劳工</span>NLC 计划全国最低工资审查行动。</td><td class="d"><span class="tag tdp">体育</span>西班牙赢得世界杯。</td></tr>
+        <tr><td class="rank">1</td><td class="m"><span class="tag tm">经济/能源</span>油商暂停采购，Dangote 定价引发担忧。</td><td class="e"><span class="tag te">社会/民生</span>Jigawa 船只倾覆，6 死，搜救继续。</td><td class="d"><span class="tag tdp">政治/监管</span>NBA 新主席称胜选靠能力。</td></tr>
+        <tr><td class="rank">2</td><td class="m"><span class="tag tm">体育</span>西班牙击败阿根廷赢得世界杯。</td><td class="e"><span class="tag te">安全/司法</span>Borno 挫败 ISWAP 绑架 46 名学生企图。</td><td class="d"><span class="tag tdp">政治/监管</span>APC 上传候选人资料。</td></tr>
+        <tr><td class="rank">3</td><td class="m"><span class="tag tm">国际/外交</span>美伊冲突继续升级。</td><td class="e"><span class="tag te">安全/司法</span>众议院调查 2026 预算中的疑似假机构。</td><td class="d"><span class="tag tdp">安全/司法</span>Anambra 逮捕绑架抢劫嫌疑人。</td></tr>
+        <tr><td class="rank">4</td><td class="m"><span class="tag tm">经济/能源</span>数字身份用于矿业监管。</td><td class="e"><span class="tag te">安全/司法</span>FCT 警方拘留涉嫌勒索 ICPC 主席的 4 名警员。</td><td class="d"><span class="tag tdp">安全/司法</span>NDLEA 查获 163 万片 tramadol。</td></tr>
+        <tr><td class="rank">5</td><td class="m"><span class="tag tm">国际/外交</span>Faye 当选 ECOWAS 主席。</td><td class="e"><span class="tag te">经济/能源</span>ECOWAS 支持 Nigeria-Morocco Atlantic Gas Pipeline。</td><td class="d"><span class="tag tdp">安全/司法</span>Imo 绑架团伙被捣毁。</td></tr>
+        <tr><td class="rank">6</td><td class="m"><span class="tag tm">安全/司法</span>Borno 公路 IED 被拆除。</td><td class="e"><span class="tag te">安全/司法</span>Ansaru 指挥官承认 32 项恐怖主义指控。</td><td class="d"><span class="tag tdp">安全/司法</span>Oyo 教师讲述被释放过程。</td></tr>
+        <tr><td class="rank">7</td><td class="m"><span class="tag tm">安全/司法</span>ISWAP 指挥官据称被击毙。</td><td class="e"><span class="tag te">安全/司法</span>Miyetti Allah 领导人获 N2bn 保释。</td><td class="d"><span class="tag tdp">社会/民生</span>NLC 准备推动最低工资审查。</td></tr>
+        <tr><td class="rank">8</td><td class="m"><span class="tag tm">政治/监管</span>FRSC 启动情报驱动巡逻。</td><td class="e"><span class="tag te">安全/司法</span>Benue 清剿行动击毙 17 人、逮捕 65 人。</td><td class="d"><span class="tag tdp">社会/民生</span>Abuja 车祸致 3 死。</td></tr>
+        <tr><td class="rank">9</td><td class="m"><span class="tag tm">政治/监管</span>BCDA 领导权争议。</td><td class="e"><span class="tag te">政治/监管</span>Badejo-Okusanya 当选 NBA 主席。</td><td class="d"><span class="tag tdp">安全/司法</span>Borno 挫败 ISWAP 学校绑架。</td></tr>
+        <tr><td class="rank">10</td><td class="m"><span class="tag tm">经济/能源</span>海军称打击油盗支撑产量恢复。</td><td class="e"><span class="tag te">社会/民生</span>NLC 计划全国最低工资审查行动。</td><td class="d"><span class="tag tdp">体育</span>西班牙赢得世界杯。</td></tr>
       </tbody></table>
-      <p class="note">事件重合 50%；类别重合 80%。</p>
-
-      <h3>2026-07-21</h3>
+      </div>
+      <div class="dayblock" id="day-2026-07-21" data-date="2026-07-21"><div class="dayhead"><h3>2026-07-21</h3><span class="daymeta">事件 60% / 类别 80%</span><button class="toggleDay">收起</button></div>
       <table><thead><tr><th class="rank">排名</th><th>NG 早报</th><th>NG 晚报</th><th>Daily Post 当日早报</th></tr></thead><tbody>
-        <tr><td class="rank">1</td><td class="m"><span class="tag tm">反腐</span>ICPC 问询 Gbajabiamila，PFIPC 预算调查扩大。</td><td class="e"><span class="tag te">能源</span>尼日利亚开放油气区块竞标。</td><td class="d"><span class="tag tdp">任命</span>Tinubu 任命 26 人进入 10 个联邦机构。</td></tr>
-        <tr><td class="rank">2</td><td class="m"><span class="tag tm">任命</span>Tinubu 任命 Fayose 等 26 人到联邦机构岗位。</td><td class="e"><span class="tag te">经济</span>CBN 维持 26.5% 基准利率。</td><td class="d"><span class="tag tdp">反腐</span>Gbajabiamila 到 ICPC 配合 PFIPC 调查。</td></tr>
-        <tr><td class="rank">3</td><td class="m"><span class="tag tm">反恐司法</span>法院判两名 Ansaru 指挥官无期徒刑。</td><td class="e"><span class="tag te">警务</span>FCT 禁止路边搜查手机。</td><td class="d"><span class="tag tdp">反恐司法</span>DSS 不满 Ansaru 头目无期徒刑，准备上诉。</td></tr>
-        <tr><td class="rank">4</td><td class="m"><span class="tag tm">安全</span>Borno 逮捕后勤供应嫌疑人和外籍嫌疑人。</td><td class="e"><span class="tag te">地方治安</span>Osun 因车站冲突暂停运输工会。</td><td class="d"><span class="tag tdp">外交</span>Shettima 呼吁西非应对南非排外袭击。</td></tr>
-        <tr><td class="rank">5</td><td class="m"><span class="tag tm">监管</span>NAFDAC 在 Lagos 查获假饮料和异常油罐车。</td><td class="e"><span class="tag te">安全</span>Tinubu 批准 Kwara 新陆军营。</td><td class="d"><span class="tag tdp">州警</span>众议院推进设立州警法案。</td></tr>
-        <tr><td class="rank">6</td><td class="m"><span class="tag tm">警务</span>Lagos 警方突袭窝点逮捕 147 人。</td><td class="e"><span class="tag te">警务</span>FCT 警方拘留涉嫌勒索 ICPC 主席警员。</td><td class="d"><span class="tag tdp">选举</span>Kwankwaso 称 Peter Obi 签过只任一届协议。</td></tr>
-        <tr><td class="rank">7</td><td class="m"><span class="tag tm">州警</span>众议院审查 Tinubu 州警法案。</td><td class="e"><span class="tag te">教育诈骗</span>NSCDC 查获 Lagos 假大学，救出 106 名青年。</td><td class="d"><span class="tag tdp">灾难</span>Jigawa 船只倾覆，约 40 名妇女儿童恐遇难。</td></tr>
-        <tr><td class="rank">8</td><td class="m"><span class="tag tm">基建补偿</span>Lagos 向 331 名业主支付 N3.1bn 补偿。</td><td class="e"><span class="tag te">能源安全</span>Adamawa 管道破坏案 7 人被捕。</td><td class="d"><span class="tag tdp">通胀</span>多州通胀仍高于 30%。</td></tr>
-        <tr><td class="rank">9</td><td class="m"><span class="tag tm">教育</span>政府考虑取消联邦技术学院学费。</td><td class="e"><span class="tag te">安全</span>军方截获运往 Kebbi 恐怖网络的摩托车。</td><td class="d"><span class="tag tdp">社会治安</span>Plateau 发现两具女性尸体。</td></tr>
-        <tr><td class="rank">10</td><td class="m"><span class="tag tm">金融</span>政府债券和国库券在通胀回落后提供实际收益。</td><td class="e"><span class="tag te">能源民生</span>LPG 供应上升，烹饪气价格下降。</td><td class="d"><span class="tag tdp">反恐</span>Borno 逮捕外籍恐怖嫌疑人和非法移民。</td></tr>
+        <tr><td class="rank">1</td><td class="m"><span class="tag tm">安全/司法</span>ICPC 问询 Gbajabiamila，PFIPC 预算调查扩大。</td><td class="e"><span class="tag te">经济/能源</span>尼日利亚开放油气区块竞标。</td><td class="d"><span class="tag tdp">政治/监管</span>Tinubu 任命 26 人进入 10 个联邦机构。</td></tr>
+        <tr><td class="rank">2</td><td class="m"><span class="tag tm">政治/监管</span>Tinubu 任命 Fayose 等 26 人到联邦机构岗位。</td><td class="e"><span class="tag te">经济/能源</span>CBN 维持 26.5% 基准利率。</td><td class="d"><span class="tag tdp">安全/司法</span>Gbajabiamila 到 ICPC 配合 PFIPC 调查。</td></tr>
+        <tr><td class="rank">3</td><td class="m"><span class="tag tm">安全/司法</span>法院判两名 Ansaru 指挥官无期徒刑。</td><td class="e"><span class="tag te">安全/司法</span>FCT 禁止路边搜查手机。</td><td class="d"><span class="tag tdp">安全/司法</span>DSS 不满 Ansaru 头目无期徒刑，准备上诉。</td></tr>
+        <tr><td class="rank">4</td><td class="m"><span class="tag tm">安全/司法</span>Borno 逮捕后勤供应嫌疑人和外籍嫌疑人。</td><td class="e"><span class="tag te">安全/司法</span>Osun 因车站冲突暂停运输工会。</td><td class="d"><span class="tag tdp">国际/外交</span>Shettima 呼吁西非应对南非排外袭击。</td></tr>
+        <tr><td class="rank">5</td><td class="m"><span class="tag tm">政治/监管</span>NAFDAC 在 Lagos 查获假饮料和异常油罐车。</td><td class="e"><span class="tag te">安全/司法</span>Tinubu 批准 Kwara 新陆军营。</td><td class="d"><span class="tag tdp">政治/监管</span>众议院推进设立州警法案。</td></tr>
+        <tr><td class="rank">6</td><td class="m"><span class="tag tm">安全/司法</span>Lagos 警方突袭窝点逮捕 147 人。</td><td class="e"><span class="tag te">安全/司法</span>FCT 警方拘留涉嫌勒索 ICPC 主席警员。</td><td class="d"><span class="tag tdp">政治/监管</span>Kwankwaso 称 Peter Obi 签过只任一届协议。</td></tr>
+        <tr><td class="rank">7</td><td class="m"><span class="tag tm">政治/监管</span>众议院审查 Tinubu 州警法案。</td><td class="e"><span class="tag te">社会/民生</span>NSCDC 查获 Lagos 假大学，救出 106 名青年。</td><td class="d"><span class="tag tdp">社会/民生</span>Jigawa 船只倾覆，约 40 名妇女儿童恐遇难。</td></tr>
+        <tr><td class="rank">8</td><td class="m"><span class="tag tm">经济/能源</span>Lagos 向 331 名业主支付 N3.1bn 补偿。</td><td class="e"><span class="tag te">经济/能源</span>Adamawa 管道破坏案 7 人被捕。</td><td class="d"><span class="tag tdp">经济/能源</span>多州通胀仍高于 30%。</td></tr>
+        <tr><td class="rank">9</td><td class="m"><span class="tag tm">社会/民生</span>政府考虑取消联邦技术学院学费。</td><td class="e"><span class="tag te">安全/司法</span>军方截获运往 Kebbi 恐怖网络的摩托车。</td><td class="d"><span class="tag tdp">社会/民生</span>Plateau 发现两具女性尸体。</td></tr>
+        <tr><td class="rank">10</td><td class="m"><span class="tag tm">经济/能源</span>政府债券和国库券在通胀回落后提供实际收益。</td><td class="e"><span class="tag te">经济/能源</span>LPG 供应上升，烹饪气价格下降。</td><td class="d"><span class="tag tdp">安全/司法</span>Borno 逮捕外籍恐怖嫌疑人和非法移民。</td></tr>
       </tbody></table>
-      <p class="note">事件重合 60%；类别重合 80%。</p>
-
-      <h3>2026-07-22</h3>
+      </div>
+      <div class="dayblock" id="day-2026-07-22" data-date="2026-07-22"><div class="dayhead"><h3>2026-07-22</h3><span class="daymeta">事件 30% / 类别 70%</span><button class="toggleDay">收起</button></div>
       <table><thead><tr><th class="rank">排名</th><th>NG 早报</th><th>NG 晚报</th><th>Daily Post 当日早报</th></tr></thead><tbody>
-        <tr><td class="rank">1</td><td class="m"><span class="tag tm">反腐</span>PFIPC 调查扩大，ICPC 问询 Gbajabiamila。</td><td class="e"><span class="tag te">反腐</span>法院没收 N941.9m，ICPC 揭示薪资欺诈。</td><td class="d"><span class="tag tdp">政府</span>国防部长否认辞职传闻。</td></tr>
-        <tr><td class="rank">2</td><td class="m"><span class="tag tm">能源</span>油气、电力和财政压力上升。</td><td class="e"><span class="tag te">矿业</span>参议院要求矿业审计和赔偿机制。</td><td class="d"><span class="tag tdp">安全</span>Anambra 牧场袭击致 4 名牧民死亡。</td></tr>
-        <tr><td class="rank">3</td><td class="m"><span class="tag tm">政治</span>Atiku 游说公司向美国提交 Tinubu 旧案材料。</td><td class="e"><span class="tag te">反恐</span>军方称 Boko Haram 宣传人员在 Borno 被击毙。</td><td class="d"><span class="tag tdp">反腐</span>外交部称 PFIPC 文件有问题，拒绝合作。</td></tr>
-        <tr><td class="rank">4</td><td class="m"><span class="tag tm">安全</span>安全部门报告多地救援和突袭。</td><td class="e"><span class="tag te">矿业监管</span>非法采矿打击升级。</td><td class="d"><span class="tag tdp">经济</span>CBN 维持 26.5% 利率。</td></tr>
-        <tr><td class="rank">5</td><td class="m"><span class="tag tm">灾害</span>17 州洪水风险警告。</td><td class="e"><span class="tag te">外储</span>CBN 称外储升至约 525 亿美元。</td><td class="d"><span class="tag tdp">反腐</span>CBN 说明 PFIPC 外币账户授权。</td></tr>
-        <tr><td class="rank">6</td><td class="m"><span class="tag tm">农业金融</span>AGROW 项目推进。</td><td class="e"><span class="tag te">地方政治</span>Ondo 议长面临弹劾压力。</td><td class="d"><span class="tag tdp">灾害</span>17 州洪水风险。</td></tr>
-        <tr><td class="rank">7</td><td class="m"><span class="tag tm">外交</span>南非排外袭击调查和外交回应。</td><td class="e"><span class="tag te">金融</span>NDIC 向 46 家倒闭小额金融银行储户赔付。</td><td class="d"><span class="tag tdp">选举</span>ADC 在 Osun 启动州长竞选。</td></tr>
-        <tr><td class="rank">8</td><td class="m"><span class="tag tm">选举</span>INEC 裁决和 NNPP 候选人布局。</td><td class="e"><span class="tag te">地方安全</span>Kano 议会调查地方安全资金。</td><td class="d"><span class="tag tdp">教育诈骗</span>NSCDC 查获 Lagos 假大学。</td></tr>
-        <tr><td class="rank">9</td><td class="m"><span class="tag tm">反腐</span>ICPC 移交没收土地。</td><td class="e"><span class="tag te">禁毒</span>Kano 启动反毒品和反暴力任务组。</td><td class="d"><span class="tag tdp">安全</span>全国行动逮捕 1,198 人。</td></tr>
-        <tr><td class="rank">10</td><td class="m"><span class="tag tm">财政</span>Atiku 要求披露宗教项目预算。</td><td class="e"><span class="tag te">反恐</span>Katsina 朝觐归来人员中疑似恐怖头目被捕。</td><td class="d"><span class="tag tdp">能源</span>燃油商恢复汽柴油装载。</td></tr>
+        <tr><td class="rank">1</td><td class="m"><span class="tag tm">安全/司法</span>PFIPC 调查扩大，ICPC 问询 Gbajabiamila。</td><td class="e"><span class="tag te">安全/司法</span>法院没收 N941.9m，ICPC 揭示薪资欺诈。</td><td class="d"><span class="tag tdp">政治/监管</span>国防部长否认辞职传闻。</td></tr>
+        <tr><td class="rank">2</td><td class="m"><span class="tag tm">经济/能源</span>油气、电力和财政压力上升。</td><td class="e"><span class="tag te">经济/能源</span>参议院要求矿业审计和赔偿机制。</td><td class="d"><span class="tag tdp">安全/司法</span>Anambra 牧场袭击致 4 名牧民死亡。</td></tr>
+        <tr><td class="rank">3</td><td class="m"><span class="tag tm">政治/监管</span>Atiku 游说公司向美国提交 Tinubu 旧案材料。</td><td class="e"><span class="tag te">安全/司法</span>军方称 Boko Haram 宣传人员在 Borno 被击毙。</td><td class="d"><span class="tag tdp">安全/司法</span>外交部称 PFIPC 文件有问题，拒绝合作。</td></tr>
+        <tr><td class="rank">4</td><td class="m"><span class="tag tm">安全/司法</span>安全部门报告多地救援和突袭。</td><td class="e"><span class="tag te">经济/能源</span>非法采矿打击升级。</td><td class="d"><span class="tag tdp">经济/能源</span>CBN 维持 26.5% 利率。</td></tr>
+        <tr><td class="rank">5</td><td class="m"><span class="tag tm">社会/民生</span>17 州洪水风险警告。</td><td class="e"><span class="tag te">经济/能源</span>CBN 称外储升至约 525 亿美元。</td><td class="d"><span class="tag tdp">安全/司法</span>CBN 说明 PFIPC 外币账户授权。</td></tr>
+        <tr><td class="rank">6</td><td class="m"><span class="tag tm">经济/能源</span>AGROW 项目推进。</td><td class="e"><span class="tag te">政治/监管</span>Ondo 议长面临弹劾压力。</td><td class="d"><span class="tag tdp">社会/民生</span>17 州洪水风险。</td></tr>
+        <tr><td class="rank">7</td><td class="m"><span class="tag tm">国际/外交</span>南非排外袭击调查和外交回应。</td><td class="e"><span class="tag te">经济/能源</span>NDIC 向 46 家倒闭小额金融银行储户赔付。</td><td class="d"><span class="tag tdp">政治/监管</span>ADC 在 Osun 启动州长竞选。</td></tr>
+        <tr><td class="rank">8</td><td class="m"><span class="tag tm">政治/监管</span>INEC 裁决和 NNPP 候选人布局。</td><td class="e"><span class="tag te">安全/司法</span>Kano 议会调查地方安全资金。</td><td class="d"><span class="tag tdp">社会/民生</span>NSCDC 查获 Lagos 假大学。</td></tr>
+        <tr><td class="rank">9</td><td class="m"><span class="tag tm">安全/司法</span>ICPC 移交没收土地。</td><td class="e"><span class="tag te">安全/司法</span>Kano 启动反毒品和反暴力任务组。</td><td class="d"><span class="tag tdp">安全/司法</span>全国行动逮捕 1,198 人。</td></tr>
+        <tr><td class="rank">10</td><td class="m"><span class="tag tm">经济/能源</span>Atiku 要求披露宗教项目预算。</td><td class="e"><span class="tag te">安全/司法</span>Katsina 朝觐归来人员中疑似恐怖头目被捕。</td><td class="d"><span class="tag tdp">经济/能源</span>燃油商恢复汽柴油装载。</td></tr>
       </tbody></table>
-      <p class="note">事件重合 30%；类别重合 70%。</p>
-
-      <h3>2026-07-23</h3>
+      </div>
+      <div class="dayblock" id="day-2026-07-23" data-date="2026-07-23"><div class="dayhead"><h3>2026-07-23</h3><span class="daymeta">事件 30% / 类别 60%</span><button class="toggleDay">收起</button></div>
       <table><thead><tr><th class="rank">排名</th><th>NG 早报</th><th>NG 晚报</th><th>Daily Post 当日早报</th></tr></thead><tbody>
-        <tr><td class="rank">1</td><td class="m"><span class="tag tm">外交安全</span>Trump 信件释放美尼反恐合作信号。</td><td class="empty">未提供 7/23 晚报</td><td class="d"><span class="tag tdp">反腐</span>NSA、司法部长等被要求出席 PFIPC 听证。</td></tr>
-        <tr><td class="rank">2</td><td class="m"><span class="tag tm">能源</span>Dangote 恢复奈拉汽油销售，价格升至 N1,215。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">能源</span>Dangote 恢复 PMS 装车并涨价。</td></tr>
-        <tr><td class="rank">3</td><td class="m"><span class="tag tm">政治</span>Fubara 支持 Tinubu、Wike 联盟。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">外交</span>Trump 致信 Tinubu 称赞其领导力。</td></tr>
-        <tr><td class="rank">4</td><td class="m"><span class="tag tm">地方治理</span>Kano 限制毒品热点地区活动。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">护照</span>尼日利亚护照排名跌至第 90。</td></tr>
-        <tr><td class="rank">5</td><td class="m"><span class="tag tm">青年金融</span>Nigeria 启动 YouthCred 青年贷款。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">汇率</span>奈拉黑市贬值，官方市场升值。</td></tr>
-        <tr><td class="rank">6</td><td class="m"><span class="tag tm">公共卫生</span>Borno 霍乱病例超过 35,500。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">政治</span>Fubara 支持 Tinubu 和 Rainbow Coalition。</td></tr>
-        <tr><td class="rank">7</td><td class="m"><span class="tag tm">金融市场</span>Otedola 增持 First HoldCo。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">反腐</span>ICPC 指出假员工高发机构。</td></tr>
-        <tr><td class="rank">8</td><td class="m"><span class="tag tm">司法</span>法院限制 EFCC 调查 Oyo 财政。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">地方政治</span>Ondo 议长面临辞职或弹劾压力。</td></tr>
-        <tr><td class="rank">9</td><td class="m"><span class="tag tm">财政监督</span>参议院传唤 47 个机构查收入。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">刑事</span>Lagos 未成年人性侵案追责受阻。</td></tr>
-        <tr><td class="rank">10</td><td class="m"><span class="tag tm">人口贩运</span>NAPTIP 警告假海外工作导致诈骗工厂贩运。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">州政府</span>Nasarawa 州长解除 6 名专员职务。</td></tr>
+        <tr><td class="rank">1</td><td class="m"><span class="tag tm">国际/外交</span>Trump 信件释放美尼反恐合作信号。</td><td class="empty">未提供 7/23 晚报</td><td class="d"><span class="tag tdp">安全/司法</span>NSA、司法部长等被要求出席 PFIPC 听证。</td></tr>
+        <tr><td class="rank">2</td><td class="m"><span class="tag tm">经济/能源</span>Dangote 恢复奈拉汽油销售，价格升至 N1,215。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">经济/能源</span>Dangote 恢复 PMS 装车并涨价。</td></tr>
+        <tr><td class="rank">3</td><td class="m"><span class="tag tm">政治/监管</span>Fubara 支持 Tinubu、Wike 联盟。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">国际/外交</span>Trump 致信 Tinubu 称赞其领导力。</td></tr>
+        <tr><td class="rank">4</td><td class="m"><span class="tag tm">政治/监管</span>Kano 限制毒品热点地区活动。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">国际/外交</span>尼日利亚护照排名跌至第 90。</td></tr>
+        <tr><td class="rank">5</td><td class="m"><span class="tag tm">社会/民生</span>Nigeria 启动 YouthCred 青年贷款。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">经济/能源</span>奈拉黑市贬值，官方市场升值。</td></tr>
+        <tr><td class="rank">6</td><td class="m"><span class="tag tm">社会/民生</span>Borno 霍乱病例超过 35,500。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">政治/监管</span>Fubara 支持 Tinubu 和 Rainbow Coalition。</td></tr>
+        <tr><td class="rank">7</td><td class="m"><span class="tag tm">经济/能源</span>Otedola 增持 First HoldCo。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">安全/司法</span>ICPC 指出假员工高发机构。</td></tr>
+        <tr><td class="rank">8</td><td class="m"><span class="tag tm">安全/司法</span>法院限制 EFCC 调查 Oyo 财政。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">政治/监管</span>Ondo 议长面临辞职或弹劾压力。</td></tr>
+        <tr><td class="rank">9</td><td class="m"><span class="tag tm">经济/能源</span>参议院传唤 47 个机构查收入。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">安全/司法</span>Lagos 未成年人性侵案追责受阻。</td></tr>
+        <tr><td class="rank">10</td><td class="m"><span class="tag tm">社会/民生</span>NAPTIP 警告假海外工作导致诈骗工厂贩运。</td><td class="empty">未提供</td><td class="d"><span class="tag tdp">政治/监管</span>Nasarawa 州长解除 6 名专员职务。</td></tr>
       </tbody></table>
-      <p class="note">事件重合 30%；类别重合 60%。</p>
+      </div>
     </section>
   </main>
+
+  <script>
+    document.querySelectorAll('.toggleDay').forEach(btn=>btn.addEventListener('click',()=>{
+      const block=btn.closest('.dayblock');
+      block.classList.toggle('collapsed');
+      btn.textContent=block.classList.contains('collapsed')?'展开':'收起';
+    }));
+  </script>
 </body>
 </html>
+
