@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>什么是好标题｜编辑规范</title>
+  <style>
+    :root {
+      --bg: #f3f1ec;
+      --paper: #fffefa;
+      --ink: #171a18;
+      --muted: #666a66;
+      --line: #dcded9;
+      --green: #174d3c;
+      --green-soft: #eaf1ed;
+      --orange: #b95c2d;
+      --orange-soft: #f8ece5;
+      --gray-soft: #f1f2ef;
+      --radius: 5px;
+      --width: 1040px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 78px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 58px;
+      background: rgba(255, 254, 250, .96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .topbar-inner {
+      width: min(calc(100% - 36px), var(--width));
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .nav-wrap {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-label {
+      flex: 0 0 auto;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    nav {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      flex: 0 0 auto;
+      padding: 6px 9px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    nav a:hover { color: var(--green); background: var(--green-soft); }
+    .print-btn {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--ink);
+      background: transparent;
+      cursor: pointer;
+    }
+    .print-btn:hover { color: var(--green); border-color: var(--green); }
+    .print-btn svg { width: 16px; height: 16px; }
+
+    .page {
+      width: min(calc(100% - 36px), var(--width));
+      margin: 14px auto 36px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 42px rgba(20, 27, 22, .06);
+    }
+    .hero {
+      min-height: 250px;
+      padding: 34px 56px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    h1, h2, h3, .serif {
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+      font-weight: 700;
+    }
+    h1 {
+      max-width: 760px;
+      margin: 0 0 14px;
+      font-size: clamp(36px, 4.6vw, 50px);
+      line-height: 1.18;
+      letter-spacing: -.03em;
+    }
+    .hero-lead {
+      max-width: 720px;
+      margin: 0;
+      color: #404541;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .hero-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 15px;
+      margin-top: 22px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .title-flow {
+      padding: 24px 56px 26px;
+      background: #f7f6f2;
+      border-bottom: 1px solid var(--line);
+    }
+    .flow-label {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 42px;
+    }
+    .flow-step {
+      position: relative;
+      min-height: 104px;
+      padding: 18px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      background: transparent;
+      border: 1px solid #9bafa7;
+    }
+    .flow-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: -43px;
+      top: 50%;
+      width: 42px;
+      height: 1px;
+      background: #8e9b95;
+    }
+    .flow-step span {
+      position: absolute;
+      left: 12px;
+      top: -7px;
+      padding: 0 6px;
+      color: var(--green);
+      background: #f7f6f2;
+      font: 700 10px/1.2 Arial, sans-serif;
+    }
+    .flow-step strong { display: block; margin-bottom: 5px; color: var(--green); }
+    .flow-step:not(:last-child) strong::after {
+      content: "";
+      position: absolute;
+      right: -43px;
+      top: calc(50% - 4px);
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 6px solid #8e9b95;
+    }
+    .flow-step p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+
+    .hook-overview {
+      padding: 28px 56px 30px;
+      background: #fbfaf7;
+      border-bottom: 1px solid var(--line);
+    }
+    .hook-overview-head {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .hook-overview-kicker {
+      padding-top: 5px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .hook-overview h2 { font-size: 25px; }
+    .hook-overview-head p { max-width: 760px; margin: 5px 0 0; color: var(--muted); }
+    .hook-glossary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-left: 76px;
+    }
+    .hook-glossary-item {
+      min-height: 82px;
+      padding: 11px 12px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .hook-glossary-item strong { display: block; margin-bottom: 5px; color: var(--green); }
+    .hook-glossary-item p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .hook-level-note {
+      margin: 10px 0 0 76px;
+      padding: 10px 13px;
+      color: #414642;
+      background: var(--green-soft);
+      border-radius: var(--radius);
+      font-size: 12px;
+    }
+    .hook-level-note b { color: var(--green); }
+
+    section {
+      padding: 34px 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    section:last-of-type { border-bottom: 0; }
+    .section-head {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 12px;
+      margin-bottom: 19px;
+    }
+    .section-no {
+      padding-top: 7px;
+      color: var(--green);
+      font: 700 12px/1.2 Arial, sans-serif;
+    }
+    h2 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.35;
+      letter-spacing: -.02em;
+    }
+    .section-intro {
+      max-width: 690px;
+      margin: 6px 0 0;
+      color: var(--muted);
+    }
+    h3 {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.45;
+    }
+    p { margin: 8px 0; }
+    .small { font-size: 12px; }
+    .muted { color: var(--muted); }
+
+    .quote {
+      margin: 18px 0 0 76px;
+      padding: 13px 18px;
+      color: var(--green);
+      background: var(--green-soft);
+      border-left: 3px solid var(--green);
+      font: 700 18px/1.55 "Songti SC", "STSong", serif;
+    }
+
+    .axis-chart {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 22px 18px 48px 82px;
+    }
+    .matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .axis-y-line {
+      position: absolute;
+      left: 62px;
+      top: 22px;
+      bottom: 48px;
+      width: 1px;
+      background: #858b86;
+    }
+    .axis-y-line::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: -7px;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-bottom: 7px solid #858b86;
+    }
+    .axis-x-line {
+      position: absolute;
+      left: 62px;
+      right: 18px;
+      bottom: 32px;
+      height: 1px;
+      background: #858b86;
+    }
+    .axis-x-line::after {
+      content: "";
+      position: absolute;
+      right: -7px;
+      top: -4px;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 7px solid #858b86;
+    }
+    .axis-y-title {
+      position: absolute;
+      left: 1px;
+      top: 50%;
+      width: 52px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      letter-spacing: .04em;
+      transform: translateY(-50%);
+    }
+    .axis-x-title {
+      position: absolute;
+      left: calc(50% + 31px);
+      bottom: 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      transform: translateX(-50%);
+    }
+    .axis-mark {
+      position: absolute;
+      color: #8a8f8b;
+      font-size: 10px;
+      line-height: 1;
+    }
+    .axis-mark.y-high { left: 47px; top: 10px; color: var(--green); }
+    .axis-mark.y-low { left: 47px; bottom: 43px; }
+    .axis-mark.x-low { left: 67px; bottom: 15px; }
+    .axis-mark.x-high { right: 8px; bottom: 15px; color: var(--green); }
+    .matrix > .quadrant {
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .matrix > .quadrant:nth-child(2n) { border-right: 0; }
+    .matrix > .quadrant:nth-child(n+3) { border-bottom: 0; }
+    .quadrant {
+      min-height: 128px;
+      padding: 15px 17px;
+    }
+    .quadrant.good { background: var(--green-soft); }
+    .quadrant.clickbait { background: var(--orange-soft); }
+    .quality {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .good .quality { color: var(--green); }
+    .clickbait .quality { color: var(--orange); }
+    .quadrant strong { display: block; margin-bottom: 6px; font-size: 17px; }
+    .quadrant p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .definition-list { margin-left: 76px; }
+    .definition-row {
+      display: grid;
+      grid-template-columns: 152px 1fr;
+      gap: 24px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+    .definition-row:last-child { border-bottom: 1px solid var(--line); }
+    .definition-row strong { color: var(--green); }
+    .definition-row p { margin: 0; color: #414642; }
+
+    .suspense {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      margin: 17px 0 0 76px;
+      overflow: hidden;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .suspense > div { padding: 15px 18px; background: var(--paper); }
+    .suspense .allowed { background: var(--green-soft); }
+    .suspense .hidden { background: var(--orange-soft); }
+    .suspense b { display: block; margin-bottom: 8px; }
+    .allowed b { color: var(--green); }
+    .hidden b { color: var(--orange); }
+    .suspense ul { margin: 0; padding-left: 18px; color: #494e4a; }
+    .suspense li { margin: 2px 0; }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    .compare-table th {
+      color: var(--muted);
+      background: var(--gray-soft);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .compare-table th:nth-child(1) { width: 32%; color: #6c716d; }
+    .compare-table th:nth-child(2) { width: 52%; color: var(--green); }
+    .compare-table th:nth-child(3) { width: 16%; color: var(--muted); }
+    .compare-table td:nth-child(1) { color: #5f6460; background: #faf9f6; }
+    .compare-table td:nth-child(2) { color: #214f3f; background: #f4f8f5; font-weight: 600; }
+    .compare-table td:nth-child(3) { color: #565c57; background: var(--gray-soft); font-size: 12px; }
+    .revised-headline { line-height: 1.55; }
+    .compare-subheads {
+      display: grid;
+      gap: 3px;
+      margin-top: 8px;
+      padding-top: 7px;
+      color: #606761;
+      border-top: 1px solid #d9e4dd;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    .compare-subheads::before {
+      content: "小标题";
+      color: #89908a;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .compare-subheads span { position: relative; padding-left: 10px; }
+    .compare-subheads span::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .65em;
+      width: 4px;
+      height: 1px;
+      background: #8da097;
+    }
+    .hook-kind {
+      display: inline-block;
+      padding: 2px 7px;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid #d3e1d8;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .hook-kind b { font-weight: 700; }
+    .hook-kind em { color: #687069; font-style: normal; }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .principle {
+      padding-top: 17px;
+      border-top: 3px solid var(--green);
+    }
+    .principle:nth-child(2) { border-top-color: var(--orange); }
+    .principle:nth-child(3) { border-top-color: #747b75; }
+    .principle span {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .principle strong { display: block; margin-bottom: 6px; }
+    .principle p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    .media-list {
+      margin-left: 76px;
+      border-top: 1px solid var(--line);
+    }
+    .media-row {
+      display: grid;
+      grid-template-columns: 110px 210px 1fr;
+      gap: 20px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .media-name { color: var(--green); font-weight: 700; }
+    .media-rule { color: var(--muted); font-size: 12px; }
+    .media-example { font-weight: 600; }
+    .media-note { margin: 18px 0 0 76px; }
+
+    .body-title-intro {
+      margin: 0 0 15px 76px;
+      color: #414642;
+    }
+    .body-patterns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 28px;
+      margin-left: 76px;
+    }
+    .body-pattern {
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+    .body-pattern strong { color: var(--green); }
+    .body-pattern p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .body-example {
+      margin-top: 10px !important;
+      color: #333834 !important;
+      font-weight: 600;
+    }
+    .plain-rule {
+      margin: 16px 0 0 76px;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .plain-rule b { color: var(--green); }
+
+    .footer {
+      padding: 16px 56px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      background: #f7f6f2;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+    }
+
+    @media (max-width: 820px) {
+      .nav-label { display: none; }
+      .hero, section { padding-left: 34px; padding-right: 34px; }
+      .hero { min-height: 250px; }
+      .title-flow { padding-left: 34px; padding-right: 34px; }
+      .flow-steps { gap: 30px; }
+      .flow-step:not(:last-child)::after { right: -31px; width: 30px; }
+      .flow-step:not(:last-child) strong::after { right: -31px; }
+      .hook-overview { padding-left: 34px; padding-right: 34px; }
+      .hook-overview-head { grid-template-columns: 46px 1fr; }
+      .hook-glossary, .hook-level-note { margin-left: 58px; }
+      .hook-glossary { grid-template-columns: repeat(2, 1fr); }
+      .section-head { grid-template-columns: 46px 1fr; }
+      .quote, .definition-list, .suspense,
+      .media-list, .media-note, .body-title-intro, .body-patterns, .plain-rule { margin-left: 58px; }
+      .principles { grid-template-columns: 1fr; }
+      .media-row { grid-template-columns: 90px 150px 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      body { font-size: 14px; }
+      .page { width: 100%; margin: 0; border-left: 0; border-right: 0; box-shadow: none; }
+      .topbar-inner { width: calc(100% - 28px); }
+      .hero, section { padding: 30px 22px; }
+      .title-flow { padding: 22px; }
+      .flow-steps { grid-template-columns: 1fr; gap: 30px; }
+      .flow-step { min-height: 0; }
+      .flow-step:not(:last-child)::after {
+        left: 50%;
+        right: auto;
+        top: auto;
+        bottom: -31px;
+        width: 1px;
+        height: 30px;
+      }
+      .flow-step:not(:last-child) strong::after {
+        left: calc(50% - 4px);
+        right: auto;
+        top: auto;
+        bottom: -31px;
+        border-top: 6px solid #8e9b95;
+        border-right: 4px solid transparent;
+        border-bottom: 0;
+        border-left: 4px solid transparent;
+      }
+      .hook-overview { padding: 26px 22px; }
+      .hero { min-height: 320px; }
+      .hero-lead { font-size: 16px; }
+      .hero-foot { flex-direction: column; gap: 4px; }
+      .section-head { display: block; }
+      .hook-overview-head { display: block; }
+      .hook-overview-kicker { display: block; margin-bottom: 8px; }
+      .section-no { display: block; margin-bottom: 10px; }
+      h2 { font-size: 26px; }
+      .quote, .definition-list, .suspense,
+      .media-list, .media-note, .body-title-intro, .body-patterns, .plain-rule { margin-left: 0; }
+      .hook-glossary, .hook-level-note { margin-left: 0; }
+      .hook-glossary { grid-template-columns: 1fr; }
+      .axis-chart { padding: 18px 8px 44px 52px; }
+      .axis-y-line { left: 38px; top: 18px; bottom: 44px; }
+      .axis-x-line { left: 38px; right: 8px; bottom: 28px; }
+      .axis-y-title { left: 0; width: 34px; font-size: 10px; }
+      .axis-x-title { left: calc(50% + 18px); }
+      .axis-mark.y-high { left: 25px; top: 7px; }
+      .axis-mark.y-low { left: 25px; bottom: 39px; }
+      .axis-mark.x-low { left: 43px; bottom: 12px; }
+      .axis-mark.x-high { right: 0; bottom: 12px; }
+      .quadrant { min-height: 0; padding: 14px 12px; }
+      .quadrant strong { font-size: 15px; }
+      .quadrant p { font-size: 12px; }
+      .definition-row { grid-template-columns: 1fr; gap: 5px; }
+      .suspense { grid-template-columns: 1fr; }
+      .compare-table { min-width: 900px; }
+      .table-scroll { overflow-x: auto; }
+      .media-row { grid-template-columns: 1fr; gap: 5px; }
+      .body-patterns { grid-template-columns: 1fr; }
+      .footer { padding: 24px 22px; flex-direction: column; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 10mm; }
+      body { background: #fff; font-size: 9pt; line-height: 1.48; }
+      .topbar { display: none; }
+      .page { width: 100%; margin: 0; border: 0; box-shadow: none; }
+      .hero { min-height: 0; padding: 20px 24px; break-after: auto; }
+      .title-flow { padding: 14px 24px; }
+      .flow-step { min-height: 0; padding: 9px 10px; }
+      section { padding: 20px 24px; break-inside: auto; }
+      .hook-overview { padding: 18px 24px; }
+      .hook-glossary-item { min-height: 0; }
+      .section-head { margin-bottom: 12px; }
+      .definition-row, .body-pattern, .media-row { padding: 8px 0; }
+      .compare-table th, .compare-table td { padding: 7px 9px; }
+      .plain-rule, .suspense > div { padding-top: 8px; padding-bottom: 8px; }
+      .quadrant { min-height: 100px; padding: 10px 12px; }
+      .flow-step, .media-row, .principle, .quadrant, .hook-glossary-item { break-inside: avoid; }
+      .footer { padding: 14px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-wrap">
+        <span class="nav-label">目录</span>
+        <nav aria-label="页面目录">
+          <a href="#flow">拟定流程</a>
+          <a href="#quality">标题质量</a>
+          <a href="#rules">好标题原则</a>
+          <a href="#hook-types">钩子类型</a>
+          <a href="#clickbait">标题对照</a>
+          <a href="#media">权威媒体示例</a>
+          <a href="#body-titles">小标题规范</a>
+        </nav>
+      </div>
+      <button class="print-btn" type="button" title="打印或导出 PDF" aria-label="打印或导出 PDF" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="hero">
+      <div>
+        <h1>什么是一个<br>值得点击的好标题？</h1>
+        <p class="hero-lead">好标题先让用户看懂核心事实，再突出一个能由正文充分兑现的阅读价值；既有点击动力，也不透支信任。</p>
+      </div>
+      <div class="hero-foot">
+        <span>适用：尼日利亚及国际新闻内容</span>
+        <span>目标：提高阅读意愿，同时守住准确与可信</span>
+      </div>
+    </div>
+
+    <div class="title-flow" id="flow" aria-label="标题拟定流程">
+      <span class="flow-label">标题拟定流程</span>
+      <div class="flow-steps">
+        <div class="flow-step"><span>01</span><strong>内容理解</strong><p>读懂正文，确认主体、事件、结果及证据边界。</p></div>
+        <div class="flow-step"><span>02</span><strong>钩子判定</strong><p>判断这篇报道最值得用户继续阅读的部分是什么。</p></div>
+        <div class="flow-step"><span>03</span><strong>选择钩子</strong><p>从八类中选一个主钩子，并确认正文能够兑现。</p></div>
+        <div class="flow-step"><span>04</span><strong>标题拟定</strong><p>用核心事实加钩子角度，写出准确且值得点击的标题。</p></div>
+      </div>
+    </div>
+
+    <section id="quality">
+      <div class="section-head">
+        <span class="section-no">01</span>
+        <div>
+          <h2>先分清四种标题</h2>
+          <p class="section-intro">从信息清楚度和阅读动力两个维度判断标题质量。</p>
+        </div>
+      </div>
+
+      <div class="axis-chart" aria-label="标题质量坐标图：横轴为阅读动力，纵轴为信息清楚度">
+        <span class="axis-y-title">信息<br>清楚度</span>
+        <span class="axis-x-title">阅读动力</span>
+        <span class="axis-y-line" aria-hidden="true"></span>
+        <span class="axis-x-line" aria-hidden="true"></span>
+        <span class="axis-mark y-high">高</span>
+        <span class="axis-mark y-low">低</span>
+        <span class="axis-mark x-low">低</span>
+        <span class="axis-mark x-high">高</span>
+        <div class="matrix">
+          <div class="quadrant mechanical">
+            <span class="quality">清楚，但吸引力弱</span>
+            <strong>机械陈述型</strong>
+            <p>事实没有错，但只复述事件，没有说明影响、意义或值得继续读的部分。</p>
+          </div>
+          <div class="quadrant good">
+            <span class="quality">清楚，而且值得点</span>
+            <strong>好标题</strong>
+            <p>核心事实完整，再从动作、数字、冲突、结果、影响、范围、目的或问句中突出一个阅读价值。</p>
+          </div>
+          <div class="quadrant weak">
+            <span class="quality">既不清楚，也不吸引</span>
+            <strong>无效标题</strong>
+            <p>主体、事件或范围交代不清，用户甚至无法判断内容与自己是否相关。</p>
+          </div>
+          <div class="quadrant clickbait">
+            <span class="quality">看似吸引，实际透支信任</span>
+            <strong>标题党</strong>
+            <p>用强情绪、隐瞒或夸大制造点击，正文不能完整兑现标题承诺。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote">好标题制造的是“信息差”，不是“信息缺失”。</div>
+    </section>
+
+    <section id="rules">
+      <div class="section-head">
+        <span class="section-no">02</span>
+        <div>
+          <h2>好标题的五条客观原则</h2>
+          <p class="section-intro">不靠个人感觉判断，而是看标题是否完成以下五件事。</p>
+        </div>
+      </div>
+
+      <div class="definition-list">
+        <div class="definition-row"><strong>核心事实完整</strong><p>主体和事件不能同时缺失。用户不看正文，也应该知道“谁发生了什么”。</p></div>
+        <div class="definition-row"><strong>只突出一个钩子</strong><p>每个标题从下文八类钩子中选择一个最有价值的主钩子，其他信息只作支撑。</p></div>
+        <div class="definition-row"><strong>钩子必须兑现</strong><p>问句必须由正文充分回答；陈述式钩子必须有正文事实支撑。</p></div>
+        <div class="definition-row"><strong>用词不超过证据</strong><p>数据只写已核实的口径；“相关”不写成“导致”，“部分”不放大成“全部”。</p></div>
+        <div class="definition-row"><strong>信息顺序符合阅读</strong><p>主体、关键数字和事件尽量前置；背景和修饰语后置。移动端通常以 15—25 个汉字表达一个完整重点。</p></div>
+      </div>
+
+      <div class="suspense">
+        <div class="allowed">
+          <b>可以保留的信息差</b>
+          <ul><li>为什么会发生</li><li>将影响哪些人</li><li>变化究竟有多大</li><li>接下来可能怎样发展</li></ul>
+        </div>
+        <div class="hidden">
+          <b>不能故意藏起来的信息</b>
+          <ul><li>新闻主体是谁</li><li>核心事件是什么</li><li>数据或权威结论来自哪里</li><li>涉及公共安全的关键事实</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="hook-overview" id="hook-types">
+      <div class="hook-overview-head">
+        <span class="hook-overview-kicker">03</span>
+        <div>
+          <h2>八类标题钩子</h2>
+          <p>不按新闻类别套用固定写法，而是根据具体报道判断最主要的阅读价值，再从以下八类中选择一个主钩子。</p>
+        </div>
+      </div>
+      <div class="hook-glossary">
+        <div class="hook-glossary-item"><strong>动作</strong><p>突出主体正在采取的关键行动。</p></div>
+        <div class="hook-glossary-item"><strong>数字</strong><p>用数量、比例或规模反差呈现新闻价值。</p></div>
+        <div class="hook-glossary-item"><strong>冲突</strong><p>并置反向行动、立场或程序争议。</p></div>
+        <div class="hook-glossary-item"><strong>结果</strong><p>突出已确认的判决、结论、成败或安全结果。</p></div>
+        <div class="hook-glossary-item"><strong>影响</strong><p>说明事件对人群、生活、公共安全或市场的意义。</p></div>
+        <div class="hook-glossary-item"><strong>范围</strong><p>说清适用于谁、停止什么，以及哪些事没有改变。</p></div>
+        <div class="hook-glossary-item"><strong>目的</strong><p>说明行动要解决的问题或目标，且必须有明确信源。</p></div>
+        <div class="hook-glossary-item"><strong>问句</strong><p>提出用户的自然疑问，正文必须充分回答。</p></div>
+      </div>
+    </div>
+
+    <section id="clickbait">
+      <div class="section-head">
+        <span class="section-no">04</span>
+        <div>
+          <h2>10 篇报道，标题如何拉开差距</h2>
+          <p class="section-intro">以附件中的尼日利亚报道为例。第三列先标出一级钩子，再补充这条标题更具体的角度。</p>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead><tr><th>修改前 · 中文直译</th><th>修改后</th><th>钩子</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>尼日利亚众议院在反对派退场抗议中通过州警察法案</td>
+              <td><div class="revised-headline">州警察修宪法案获通过，反对派退场抗议</div><div class="compare-subheads"><span>311票推动法案跨过众议院门槛</span><span>反对派支持州警察却质疑审议程序</span><span>地方治安与权力滥用风险并存</span><span>法案仍需三分之二州议会批准</span></div></td>
+              <td><span class="hook-kind"><b>冲突</b><em> / 退场抗议</em></span></td>
+            </tr>
+            <tr>
+              <td>蒂努布批准尼日利亚陆军扩编至12个师</td>
+              <td><div class="revised-headline">尼日利亚陆军扩至12个师，旨在强化安全响应</div><div class="compare-subheads"><span>增兵2.8万人，新增四师分驻四城</span><span>12个师重新划分全国防区</span><span>扩编分两阶段于2026年完成</span></div></td>
+              <td><span class="hook-kind"><b>目的</b><em> / 安全响应</em></span></td>
+            </tr>
+            <tr>
+              <td>尼日利亚安全调查局调查恩古航空客机在贝宁机场冲出跑道事件</td>
+              <td><div class="revised-headline">客机冲出跑道，机上68人安全撤离，事故原因待查</div><div class="compare-subheads"><span>客机降落后冲出05号跑道</span><span>63名乘客和5名机组安全撤离</span><span>调查启动，初步报告30天内公布</span></div></td>
+              <td><span class="hook-kind"><b>数字</b><em> / 安全人数</em></span></td>
+            </tr>
+            <tr>
+              <td>阿布贾法院就奥约州学校绑架案判处三人无期徒刑</td>
+              <td><div class="revised-headline">奥约州师生绑架案三人获无期徒刑</div><div class="compare-subheads"><span>三人对部分恐怖主义罪名认罪</span><span>法院就组织成员身份判处无期徒刑</span><span>39名学生和6名教师曾被扣56天</span><span>绑架共谋等四项指控9月续审</span></div></td>
+              <td><span class="hook-kind"><b>结果</b><em> / 无期徒刑</em></span></td>
+            </tr>
+            <tr>
+              <td>尼日利亚陆军通缉涉嫌出售军服的士兵</td>
+              <td><div class="revised-headline">尼日利亚陆军通缉涉嫌出售军服的现役士兵</div><div class="compare-subheads"><span>初步调查指向军需工厂内部人员</span><span>涉事士兵离队失联，军服是否追回未公布</span><span>军服外流为何威胁公共安全</span></div></td>
+              <td><span class="hook-kind"><b>动作</b><em> / 军内通缉</em></span></td>
+            </tr>
+            <tr>
+              <td>洪灾风险波及26州及首都区，NEMA敦促加强准备</td>
+              <td><div class="revised-headline">26州及首都区山洪风险升高，居民如何避险？</div><div class="compare-subheads"><span>持续降雨令土壤接近饱和</span><span>低洼城区和沿海社区风险更高</span><span>清理排水、远离洪水并及时转移</span><span>NEMA联手军方强化应急准备</span></div></td>
+              <td><span class="hook-kind"><b>问句</b><em> / 避险方法</em></span></td>
+            </tr>
+            <tr>
+              <td>奥孙州暂停运输工会在各汽车站的活动</td>
+              <td><div class="revised-headline">奥孙州叫停运输工会车站活动，但车站照常运营</div><div class="compare-subheads"><span>禁令针对工会活动和收费</span><span>领导权争议触发安全担忧</span><span>车站照常运营，快速反应队监督执行</span></div></td>
+              <td><span class="hook-kind"><b>范围</b><em> / 车站不停运</em></span></td>
+            </tr>
+            <tr>
+              <td>参议院警告无视监督传唤的政府机构将受制裁</td>
+              <td><div class="revised-headline">尼日利亚参议院拟制裁屡拒收入调查的机构</div><div class="compare-subheads"><span>财政委员会追查2023至2025年收入上缴</span><span>重点机构被要求提交财务资料</span><span>议员主张动用预算和法律制裁</span><span>立即签发拘票的提议被撤回</span></div></td>
+              <td><span class="hook-kind"><b>动作</b><em> / 监督制裁</em></span></td>
+            </tr>
+            <tr>
+              <td>尼日利亚启动5000名智能电表安装员培训</td>
+              <td><div class="revised-headline">22万人争5000个电表安装培训名额</div><div class="compare-subheads"><span>22万人申请5000个培训名额</span><span>700万只智能电表等待部署</span><span>缺表如何加剧估算收费与行业亏损</span><span>首批学员何时上岗仍未明确</span></div></td>
+              <td><span class="hook-kind"><b>数字</b><em> / 名额反差</em></span></td>
+            </tr>
+            <tr>
+              <td>多地政治集团表态支持蒂努布2027年连任</td>
+              <td><div class="revised-headline">尼日利亚多地政治力量提前支持蒂努布连任</div><div class="compare-subheads"><span>东北政治代表团力挺蒂努布—谢蒂马组合</span><span>东南五州州长据称已形成支持共识</span><span>河流州联盟加入动员，基层组织提出每州百万人</span></div></td>
+              <td><span class="hook-kind"><b>动作</b><em> / 提前支持</em></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="principles">
+        <div class="principle"><span>看信息</span><strong>删掉情绪词，还知道发生了什么吗？</strong><p>如果只剩“出大事、终于来了、令人沉默”，说明核心事实被藏起来了。</p></div>
+        <div class="principle"><span>看兑现</span><strong>标题里的钩子，正文真的兑现了吗？</strong><p>动作、数字、冲突、结果、影响、范围和目的必须有事实支持，问句必须有答案。</p></div>
+        <div class="principle"><span>看强度</span><strong>语气是否超过证据能支持的程度？</strong><p>“显示”不要升级为“证明”，“部分人”不要扩大成“所有人”。</p></div>
+      </div>
+    </section>
+
+    <section id="media">
+      <div class="section-head">
+        <span class="section-no">05</span>
+        <div>
+          <h2>权威媒体示例</h2>
+          <p class="section-intro">风格各不相同，但都不会靠隐藏核心事件来制造点击。</p>
+        </div>
+      </div>
+
+      <div class="media-list">
+        <div class="media-row"><span class="media-name">Reuters</span><span class="media-rule">事实动词前置，强调市场或政策影响</span><span class="media-example">尼日利亚央行上调利率，以应对通胀压力</span></div>
+        <div class="media-row"><span class="media-name">BBC</span><span class="media-rule">用明确问题承诺解释价值</span><span class="media-example">尼日利亚生活成本为何持续上升？</span></div>
+        <div class="media-row"><span class="media-name">AP</span><span class="media-rule">事件在前，补充必要背景与意义</span><span class="media-example">尼日利亚女篮晋级奥运八强，创造非洲历史</span></div>
+        <div class="media-row"><span class="media-name">Financial Times</span><span class="media-rule">产业变化连接商业与政策含义</span><span class="media-example">本土炼油扩张正在重塑尼日利亚进口需求</span></div>
+      </div>
+      <p class="muted small media-note">以上为对媒体常见标题结构的中文风格化概括，不是媒体原标题。引用真实报道时，应同时保留来源、日期、链接与原文标题。</p>
+    </section>
+
+    <section id="body-titles">
+      <div class="section-head">
+        <span class="section-no">06</span>
+        <div>
+          <h2>小标题规范</h2>
+          <p class="section-intro">小标题必须与大标题和正文主线协同：大标题承诺什么，小标题就负责分层展开，不另起一条无关的故事线。</p>
+        </div>
+      </div>
+
+      <p class="body-title-intro">先判断是否需要小标题，再按正文的实际逻辑分块。短讯可以一个也不设；只有两个或更多独立内容板块时才值得使用。</p>
+      <div class="hook-level-note"><b>小标题也用 A / B 检查。</b>A 表示结构作用：事实、原因、影响、范围、回应、背景或后续；B 是该部分的具体结论。A 只用于内部检查，正式发布时通常只保留读者能直接理解的 B。</div>
+      <div class="body-patterns">
+        <div class="body-pattern"><strong>事实快讯</strong><p>只有结果与后续确实需要分开时再设</p><p class="body-example">事实 / 机上68人安全撤离 → 后续 / 初步报告30天内公布</p></div>
+        <div class="body-pattern"><strong>政策服务</strong><p>按措施、适用范围和执行进展组织</p><p class="body-example">事实 / 工会活动暂停 → 范围 / 车站照常运营 → 后续 / 快速反应队监督执行</p></div>
+        <div class="body-pattern"><strong>解释深度</strong><p>按现象、原因与后续组织</p><p class="body-example">事实 / 22万人争5000个名额 → 原因 / 700万只电表待部署 → 后续 / 首批学员上岗时间未明</p></div>
+        <div class="body-pattern"><strong>调查问责</strong><p>按已确认事实、机构回应和未决问题组织</p><p class="body-example">事实 / 士兵涉嫌出售军服 → 回应 / 陆军发布通缉 → 后续 / 军服是否追回未公布</p></div>
+      </div>
+      <div class="plain-rule"><b>协同与数量判断：</b>每个小标题都应展开大标题承诺的主线，并对应一个真正独立的内容板块。重复的块要合并，只有一小段的薄弱块要删除，不为了凑三个或四个而拆段。</div>
+    </section>
+
+    <footer class="footer">
+      <span>标题写作简明规范</span>
+      <span>案例以尼日利亚议题为主；发布前仍须核实实时事实与数据</span>
+    </footer>
+  </main>
+</body>
+</html>
